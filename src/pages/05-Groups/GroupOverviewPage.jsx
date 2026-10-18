@@ -212,6 +212,7 @@ export default function GroupOverviewPage() {
 
             <button
               type="button"
+              onClick={() => navigate('/settings')}
               className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
             >
               <Settings className="w-3.5 h-3.5 text-slate-600" />
