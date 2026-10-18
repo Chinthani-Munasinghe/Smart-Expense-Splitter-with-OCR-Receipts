@@ -43,6 +43,7 @@ import SettlementSuccessPage from './pages/08-Settlement/SettlementSuccessPage';
 
 // Screen 22 - History
 import HistoryPage from './pages/09-History/HistoryPage';
+import SettingsPage from './pages/10-Settings/SettingsPage';
 
 // Helper component to scroll to top on route change
 function ScrollToTop() {
@@ -105,6 +106,9 @@ export default function App() {
 
           {/* Screen 22 - History */}
           <Route path="/history" element={<HistoryPage />} />
+
+          {/* Screen 23 - Settings */}
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
 
         {/* Fallback route */}
