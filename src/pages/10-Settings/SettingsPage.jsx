@@ -380,7 +380,7 @@ export default function SettingsPage() {
                     <option>Equal Split</option>
                     <option>Percentage Split</option>
                     <option>Custom Amount</option>
-                    <option>By Items</option>
+                    <option>By Item</option>
                   </select>
                 </div>
 
