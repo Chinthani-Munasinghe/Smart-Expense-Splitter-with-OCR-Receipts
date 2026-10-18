@@ -10,7 +10,7 @@ export default function DashboardHeader() {
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h1 className="text-2xl sm:text-[28px] lg:text-[30px] font-extrabold text-slate-900 tracking-tight leading-tight">
-          Good evening, {user?.shortName || 'Chinthani'} 👋
+          Good evening, {user?.shortName || 'Rasika'} 👋
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
           Here's what's happening with your expenses.
