@@ -1,242 +1,435 @@
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import AppLayout from '../../components/layout/AppLayout';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import {
-  Users,
+  Settings,
   Plus,
-  Camera,
-  Scale,
-  Sparkles,
-  Receipt,
-  Calendar,
-  ArrowRight,
-  ChevronRight,
-  TrendingUp,
-  CreditCard
+  Info,
+  Check,
+  UserPlus,
+  Trash2,
+  ShieldCheck,
+  ArrowRight
 } from 'lucide-react';
-import { useApp } from '../../context/AppContext';
+import {
+  allGroupsList,
+  groupOverviewStats,
+  groupRecentExpensesList,
+  groupMembersData
+} from '../../data/mockData';
 
 export default function GroupOverviewPage() {
   const { groupId } = useParams();
-  const { groups, expenses, allMembers } = useApp();
+  const navigate = useNavigate();
 
-  const group = groups.find(g => g.id === groupId) || groups[0];
-  const groupExpenses = expenses.filter(e => e.groupId === group.id || group.id === 'weekend-in-ella');
+  const currentGroup =
+    allGroupsList.find((g) => g.id === groupId) || allGroupsList[0];
 
-  const membersInGroup = allMembers.filter(m => group.members.includes(m.id));
+  const [activeTab, setActiveTab] = useState('Overview');
+  const [members, setMembers] = useState(groupMembersData);
+  const [showAddMemberModal, setShowAddMemberModal] = useState(false);
+  const [newMemberEmail, setNewMemberEmail] = useState('');
 
-  // Member balance calculations for Weekend in Ella
-  const memberBalances = [
-    { memberId: 'usr_chinthani', name: 'Chinthani (You)', paid: 42500, share: 35000, balance: 7500, isOwed: true },
-    { memberId: 'usr_ashan', name: 'Ashan Perera', paid: 16000, share: 20200, balance: -4200, isOwed: false },
-    { memberId: 'usr_kayoothini', name: 'Kayoothini Sivanantham', paid: 12500, share: 13750, balance: -1250, isOwed: false },
-    { memberId: 'usr_daham', name: 'Daham Bandara', paid: 3500, share: 5550, balance: -2050, isOwed: false }
-  ];
+  const tabs = ['Overview', 'Expenses', 'Balances', 'Members', 'History'];
+
+  const handleAddMember = (e) => {
+    e.preventDefault();
+    if (!newMemberEmail.trim()) return;
+    const namePart = newMemberEmail.split('@')[0];
+    const newM = {
+      id: `usr_${Date.now()}`,
+      name: namePart.charAt(0).toUpperCase() + namePart.slice(1),
+      email: newMemberEmail.trim(),
+      role: 'Member',
+      balanceFormatted: 'Rs. 0',
+      isPositive: true,
+      initial: namePart.charAt(0).toUpperCase()
+    };
+    setMembers([...members, newM]);
+    setNewMemberEmail('');
+    setShowAddMemberModal(false);
+  };
+
+  const handleRemoveMember = (id) => {
+    setMembers(members.filter((m) => m.id !== id));
+  };
+
+  const handleChangeRole = (id) => {
+    setMembers(
+      members.map((m) => {
+        if (m.id === id) {
+          return {
+            ...m,
+            role: m.role === 'Admin' ? 'Member' : 'Admin'
+          };
+        }
+        return m;
+      })
+    );
+  };
 
   return (
-    <AppLayout
-      title={group.name}
-      subtitle={`${group.category} • ${group.membersCount} Members • Currency: LKR`}
-    >
-      <div className="space-y-8">
-        
-        {/* GROUP HERO HEADER CARD */}
-        <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-card">
-          {/* Cover Image */}
-          <div className="h-44 sm:h-56 w-full relative">
+    <div className="space-y-6">
+      {/* ========================================================
+          IMAGE 1: MEMBERS VIEW (When activeTab === 'Members')
+          ======================================================== */}
+      {activeTab === 'Members' ? (
+        <div className="space-y-6">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+                Members
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                {currentGroup.name} · Roles and group balances
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAddMemberModal(true)}
+              className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2 self-start sm:self-auto cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4 stroke-[2.2]" />
+              <span>Add Member</span>
+            </button>
+          </div>
+
+          {/* Alert Banner 1: Group ledger snapshot */}
+          <div className="p-4 rounded-2xl bg-[#EDE9FE]/70 border border-[#DDD6FE] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#4338CA] shrink-0 mt-0.5" />
+            <div>
+              <span className="text-xs font-bold text-[#4338CA] block">
+                Group ledger snapshot
+              </span>
+              <p className="text-xs text-slate-600 mt-0.5">
+                These balances sum to Rs. 0. This member snapshot is distinct from the smart settlement example and your global totals.
+              </p>
+            </div>
+          </div>
+
+          {/* Tab Bar within Members View to allow toggling back to Overview */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === tab
+                  ? 'bg-[#EDE9FE] text-[#4338CA]'
+                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/80'
+                  }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Members List Card */}
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5">
+            <span className="text-sm font-bold text-slate-900 block">
+              {members.length} members
+            </span>
+
+            <div className="divide-y divide-slate-100">
+              {members.map((member) => (
+                <div key={member.id} className="py-4 first:pt-0 last:pb-0 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                        {member.initial}
+                      </div>
+                      <div>
+                        <div className="text-xs sm:text-sm font-bold text-slate-900">
+                          {member.name}
+                        </div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">
+                          {member.email} · {member.role}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`text-xs sm:text-sm font-extrabold whitespace-nowrap ${member.isPositive ? 'text-[#0A854C]' : 'text-[#DC2626]'
+                        }`}
+                    >
+                      {member.balanceFormatted}
+                    </div>
+                  </div>
+
+                  {/* Actions (Change Role / Remove Member) - only for non-admins or secondary members as shown in Figma */}
+                  {member.role !== 'Admin' && (
+                    <div className="flex items-center gap-2 pl-11">
+                      <button
+                        type="button"
+                        onClick={() => handleChangeRole(member.id)}
+                        className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                      >
+                        Change Role
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveMember(member.id)}
+                        className="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                      >
+                        Remove Member
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Alert Banner 2: Admin permissions */}
+          <div className="p-4 rounded-2xl bg-[#EDE9FE]/70 border border-[#DDD6FE] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#4338CA] shrink-0 mt-0.5" />
+            <div>
+              <span className="text-xs font-bold text-[#4338CA] block">
+                Admin permissions
+              </span>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Removing a member does not erase their expenses or outstanding balances. Settle their balance first.
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* ========================================================
+           IMAGE 3: GROUP OVERVIEW VIEW (Default / Tab === 'Overview')
+           ======================================================== */
+        <div className="space-y-6">
+          {/* 1. Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+                {currentGroup.name}
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                {currentGroup.category} · {members.length} members · Created 04 Oct 2026
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+            >
+              <Settings className="w-3.5 h-3.5 text-slate-600" />
+              <span>Settings</span>
+            </button>
+          </div>
+
+          {/* 2. Panoramic Cover Image */}
+          <div className="h-44 sm:h-56 lg:h-64 w-full rounded-2xl overflow-hidden bg-slate-100 shadow-2xs border border-slate-200/80">
             <img
-              src={group.coverImage}
-              alt={group.name}
+              src={currentGroup.image}
+              alt={currentGroup.name}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent"></div>
-            
-            {/* Overlay Info */}
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 text-white flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
-              <div>
-                <span className="badge-pill bg-white/20 backdrop-blur-md text-white border border-white/30 text-[10px] mb-1.5">
-                  {group.category}
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{group.name}</h2>
-                <p className="text-xs text-slate-200 mt-1 max-w-md">{group.description}</p>
+          </div>
+
+          {/* 3. Four Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Metric 1 */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                TOTAL SPENT
+              </span>
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                {groupOverviewStats.totalSpent}
+              </div>
+              <div className="text-xs text-slate-400 mt-2">
+                {groupOverviewStats.totalSpentSub}
+              </div>
+            </div>
+
+            {/* Metric 2 */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                YOUR BALANCE
+              </span>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#0A854C] mt-2 tracking-tight">
+                {groupOverviewStats.yourBalance}
+              </div>
+              <div className="text-xs text-slate-400 mt-2">
+                {groupOverviewStats.yourBalanceSub}
+              </div>
+            </div>
+
+            {/* Metric 3 */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                YOU PAID
+              </span>
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                {groupOverviewStats.youPaid}
+              </div>
+              <div className="text-xs text-slate-400 mt-2">
+                {groupOverviewStats.youPaidSub}
+              </div>
+            </div>
+
+            {/* Metric 4 */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                YOU OWE · SHARE
+              </span>
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                {groupOverviewStats.youOweShare}
+              </div>
+              <div className="text-xs text-slate-400 mt-2">
+                {groupOverviewStats.youOweShareSub}
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Purple Info Banner */}
+          <div className="p-4 rounded-2xl bg-[#EDE9FE]/70 border border-[#DDD6FE] flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#4338CA] shrink-0 mt-0.5" />
+            <div>
+              <span className="text-xs font-bold text-[#4338CA] block">
+                Allocation ≠ outstanding debt
+              </span>
+              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                Rs. 42,500 paid - Rs. 35,000 allocated = +Rs. 7,500 group balance before any new recorded settlements. Your allocated share is not an amount to pay again.
+              </p>
+            </div>
+          </div>
+
+          {/* 5. Horizontal Navigation Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeTab === tab
+                  ? 'bg-[#EDE9FE] text-[#4338CA]'
+                  : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/80'
+                  }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {/* 6. Two-Column Grid: Left (Recent Expenses) & Right (Group Members) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Left Column: Recent Expenses (~60%) */}
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
+              <span className="text-sm font-bold text-slate-900 block">
+                Recent expenses
+              </span>
+
+              <div className="divide-y divide-slate-100">
+                {groupRecentExpensesList.map((exp) => (
+                  <div
+                    key={exp.id}
+                    className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
+                  >
+                    <div>
+                      <div className="text-xs sm:text-sm font-bold text-slate-900">
+                        {exp.title}
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">
+                        {exp.description}
+                      </div>
+                    </div>
+
+                    <div className="text-xs sm:text-sm font-extrabold text-slate-900 whitespace-nowrap">
+                      {exp.amountFormatted}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/receipt/upload"
-                  className="btn-primary !py-2 !px-4 text-xs font-bold shadow-lg"
-                >
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>Scan Receipt</span>
-                </Link>
+              <div className="pt-2">
                 <Link
                   to="/expenses/add"
-                  className="btn-secondary !py-2 !px-4 text-xs font-bold text-slate-900 bg-white"
+                  className="px-4 py-2.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-xs shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-indigo-600" />
+                  <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Add Expense</span>
                 </Link>
               </div>
             </div>
-          </div>
 
-          {/* Group Financial Metrics Strip */}
-          <div className="p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-            <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Group Total</span>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-                LKR {group.totalExpense.toLocaleString()}
-              </div>
-              <span className="text-[10px] text-slate-500 font-medium">14 recorded expenses</span>
-            </div>
+            {/* Right Column: Group Members (~40%) */}
+            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
+              <span className="text-sm font-bold text-slate-900 block">
+                Group members
+              </span>
 
-            <div className="pt-3 sm:pt-0 sm:pl-4">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">You Paid</span>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-                LKR {group.yourPaid.toLocaleString()}
+              <div className="space-y-3.5">
+                {members.map((m) => (
+                  <div key={m.id} className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                      {m.initial}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        {m.name}
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        {m.role}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <span className="text-[10px] text-emerald-600 font-medium">Highest group payer</span>
-            </div>
 
-            <div className="pt-3 sm:pt-0 sm:pl-4">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Your Share</span>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
-                LKR {group.yourShare.toLocaleString()}
+              <div className="pt-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('Members')}
+                  className="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all inline-block shadow-2xs cursor-pointer"
+                >
+                  View Members
+                </button>
               </div>
-              <span className="text-[10px] text-slate-500 font-medium">Calculated consumption</span>
-            </div>
-
-            <div className="pt-3 sm:pt-0 sm:pl-4">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Your Net Balance</span>
-              <div className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5">
-                +LKR {group.yourNetBalance.toLocaleString()}
-              </div>
-              <span className="text-[10px] text-emerald-700 font-medium">You are owed in this group</span>
             </div>
           </div>
         </div>
+      )}
 
-        {/* MEMBERS BALANCE BREAKDOWN */}
-        <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-card space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-bold text-slate-900 tracking-tight">Member Balances</h3>
-              <p className="text-xs text-slate-500">Live individual balances for {group.name}</p>
-            </div>
-            <Link
-              to="/settlement/smart"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Smart Settle</span>
-            </Link>
-          </div>
+      {/* Add Member Modal */}
+      {showAddMemberModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <h3 className="text-base font-bold text-slate-900">Add Group Member</h3>
+            <p className="text-xs text-slate-500">
+              Invite a friend or roommate by email to join {currentGroup.name}.
+            </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {memberBalances.map(mb => (
-              <div
-                key={mb.memberId}
-                className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900 truncate">{mb.name}</span>
-                  <span className={`text-xs font-extrabold ${mb.balance >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {mb.balance >= 0 ? `+LKR ${mb.balance.toLocaleString()}` : `-LKR ${Math.abs(mb.balance).toLocaleString()}`}
-                  </span>
-                </div>
-                <div className="text-[11px] text-slate-500 flex justify-between">
-                  <span>Paid: {mb.paid.toLocaleString()}</span>
-                  <span>Share: {mb.share.toLocaleString()}</span>
-                </div>
-                <div className="text-[10px] font-semibold text-slate-400">
-                  {mb.balance >= 0 ? 'Owed to member' : 'Owes to group'}
-                </div>
+            <form onSubmit={handleAddMember} className="space-y-4">
+              <input
+                type="email"
+                required
+                value={newMemberEmail}
+                onChange={(e) => setNewMemberEmail(e.target.value)}
+                placeholder="friend@example.com"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4338CA]"
+              />
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddMemberModal(false)}
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white text-xs font-bold shadow-xs"
+                >
+                  Send Invite
+                </button>
               </div>
-            ))}
+            </form>
           </div>
         </div>
-
-        {/* EXPENSES FOR THIS GROUP */}
-        <div className="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-card space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 tracking-tight">Group Expenses ({groupExpenses.length})</h3>
-              <p className="text-xs text-slate-500">All recorded receipts, dining, and travel activities</p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Link
-                to="/receipt/upload"
-                className="btn-primary !py-2 !px-3.5 text-xs font-bold"
-              >
-                <Camera className="w-4 h-4" />
-                <span>Scan Receipt</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Expenses list */}
-          <div className="divide-y divide-slate-100">
-            {groupExpenses.map(expense => (
-              <div
-                key={expense.id}
-                className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 -mx-3 px-3 rounded-xl transition-colors"
-              >
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
-                    {expense.hasReceipt ? (
-                      <Receipt className="w-5 h-5 text-indigo-600" />
-                    ) : (
-                      <Calendar className="w-5 h-5 text-slate-500" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <Link
-                        to={`/expenses/${expense.id}`}
-                        className="text-sm font-bold text-slate-900 hover:text-indigo-600 truncate"
-                      >
-                        {expense.title}
-                      </Link>
-                      {expense.hasReceipt && (
-                        <span className="badge-pill badge-indigo text-[10px]">
-                          ✓ OCR Verified
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-2 flex-wrap">
-                      <span>Paid by {expense.paidByName}</span>
-                      <span>•</span>
-                      <span>{expense.category}</span>
-                      <span>•</span>
-                      <span>{expense.date}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pl-13 sm:pl-0">
-                  <div className="text-left sm:text-right">
-                    <div className="text-sm sm:text-base font-extrabold text-slate-900">
-                      LKR {expense.amount.toLocaleString()}
-                    </div>
-                    <div className="text-[11px] text-slate-400 font-medium">
-                      {expense.status}
-                    </div>
-                  </div>
-
-                  <Link
-                    to={`/expenses/${expense.id}`}
-                    className="btn-secondary !py-1.5 !px-3 text-xs font-bold text-slate-700"
-                  >
-                    View
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-      </div>
-    </AppLayout>
+      )}
+    </div>
   );
 }

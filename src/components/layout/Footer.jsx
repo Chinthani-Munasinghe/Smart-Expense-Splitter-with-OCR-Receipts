@@ -1,56 +1,62 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Layers } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
-      <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+    <footer className="bg-white border-t border-slate-100 py-12 text-slate-500 text-xs select-none">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row items-start justify-between gap-10">
           {/* Brand */}
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
-                <Layers className="w-5 h-5" />
+          <div className="space-y-2">
+            <Link to="/" className="inline-flex items-center gap-2 group">
+              <div className="w-7 h-7 rounded-lg bg-[#4338CA] flex items-center justify-center text-white shadow-2xs">
+                <svg
+                  className="w-4 h-4 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">
+              <span className="text-base font-bold tracking-tight text-slate-900">
                 smartsplit
               </span>
-            </div>
-            <p className="text-sm text-slate-400 max-w-sm mb-6 leading-relaxed">
-              SmartSplit turns messy shared expenses into simple, fair, and transparent settlements with OCR-powered receipt scanning.
+            </Link>
+            <p className="text-slate-400 text-xs">
+              © 2026 SmartSplit Inc. All rights reserved.
             </p>
-            <div className="text-xs text-slate-500">
-              Default currency: <span className="text-slate-300 font-medium">LKR (Sri Lanka)</span>
+          </div>
+
+          {/* Links Columns */}
+          <div className="flex items-start gap-16">
+            {/* Product Column */}
+            <div>
+              <span className="font-bold text-slate-900 block mb-3 text-xs">Product</span>
+              <ul className="space-y-2 text-slate-500">
+                <li><a href="#features" className="hover:text-slate-900 transition-colors">Features</a></li>
+                <li><Link to="/receipt/upload" className="hover:text-slate-900 transition-colors">OCR Scanner</Link></li>
+                <li><Link to="/settlement/smart" className="hover:text-slate-900 transition-colors">Smart Split</Link></li>
+                <li><Link to="/dashboard" className="hover:text-slate-900 transition-colors">Analytics</Link></li>
+              </ul>
+            </div>
+
+            {/* Company Column */}
+            <div>
+              <span className="font-bold text-slate-900 block mb-3 text-xs">Company</span>
+              <ul className="space-y-2 text-slate-500">
+                <li><a href="#privacy" className="hover:text-slate-900 transition-colors">Privacy</a></li>
+                <li><a href="#terms" className="hover:text-slate-900 transition-colors">Terms</a></li>
+                <li><a href="#support" className="hover:text-slate-900 transition-colors">Contact Support</a></li>
+              </ul>
             </div>
           </div>
-
-          {/* Product Links */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-4">Product</h4>
-            <ul className="space-y-2.5 text-sm">
-              <li><Link to="/receipt/upload" className="hover:text-white transition-colors">Smart OCR Scanner</Link></li>
-              <li><Link to="/settlement/smart" className="hover:text-white transition-colors">Smart Settlement</Link></li>
-              <li><Link to="/groups/weekend-in-ella" className="hover:text-white transition-colors">Group Splits</Link></li>
-              <li><Link to="/balances" className="hover:text-white transition-colors">Debt Simplification</Link></li>
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-4">Company</h4>
-            <ul className="space-y-2.5 text-sm">
-              <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
-              <li><a href="#privacy" className="hover:text-white transition-colors">Privacy Pledge</a></li>
-              <li><a href="#terms" className="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="#support" className="hover:text-white transition-colors">Contact & Support</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 SmartSplit Inc. All rights reserved.</p>
-          <p>Built with ❤️ for hassle-free group experiences.</p>
         </div>
       </div>
     </footer>

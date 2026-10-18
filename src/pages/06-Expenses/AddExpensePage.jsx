@@ -1,299 +1,600 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import AppLayout from '../../components/layout/AppLayout';
 import {
-  Camera,
-  Plus,
-  Receipt,
-  ArrowRight,
+  Scan,
+  Pencil,
+  ChevronDown,
+  Check,
+  CheckCircle2,
+  AlertCircle,
+  AlertTriangle,
+  Upload,
   Sparkles,
-  CreditCard,
-  DollarSign,
-  Calendar,
-  FileText
+  ArrowRight,
+  X
 } from 'lucide-react';
+import { addExpenseMockData } from '../../data/mockData';
 import { useApp } from '../../context/AppContext';
 
 export default function AddExpensePage() {
   const navigate = useNavigate();
-  const { allMembers, groups, currentGroupId, addExpense } = useApp();
+  const { addExpense } = useApp();
 
-  const [title, setTitle] = useState('');
-  const [amount, setAmount] = useState('');
-  const [payerId, setPayerId] = useState('usr_chinthani');
-  const [groupId, setGroupId] = useState(currentGroupId || 'weekend-in-ella');
-  const [category, setCategory] = useState('Food & Dining');
-  const [paymentMethod, setPaymentMethod] = useState('Credit Card');
-  const [date, setDate] = useState('18 Oct 2026');
-  const [notes, setNotes] = useState('');
-  const [error, setError] = useState('');
+  // Form Fields
+  const [expenseName, setExpenseName] = useState(addExpenseMockData.expenseName);
+  const [amount, setAmount] = useState('9000');
+  const [currency] = useState(addExpenseMockData.currency);
+  const [paidBy, setPaidBy] = useState('Chinthani · You');
+  const [date, setDate] = useState('08 Oct 2026');
+  const [category, setCategory] = useState('Food & drinks');
+  const [notes, setNotes] = useState(addExpenseMockData.notes);
 
-  const categories = [
-    'Food & Dining',
-    'Transportation',
-    'Groceries',
-    'Accommodation',
-    'Activities',
-    'General'
-  ];
+  // Split Method Tabs: Equal, Exact Amount, Percentage, Shares, Items
+  const [splitMethod, setSplitMethod] = useState('Equal');
+  const methods = ['Equal', 'Exact Amount', 'Percentage', 'Shares', 'Items'];
 
-  const paymentMethods = ['Credit Card', 'Cash', 'Bank Transfer', 'FriMi / Genie'];
+  // Validation Simulation State (demonstrating valid vs invalid feedback as shown in Figma)
+  const [isSimulatedInvalid, setIsSimulatedInvalid] = useState(false);
+
+  // Gallery Modal
+  const [showGalleryModal, setShowGalleryModal] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!title.trim()) {
-      setError('Please provide an expense title');
-      return;
-    }
-    if (!amount || isNaN(amount) || Number(amount) <= 0) {
-      setError('Please provide a valid amount in LKR');
-      return;
-    }
+    if (isSimulatedInvalid) return;
 
-    const payer = allMembers.find(m => m.id === payerId) || allMembers[0];
-    const group = groups.find(g => g.id === groupId) || groups[0];
-
-    const expId = addExpense({
-      title: title.trim(),
-      amount: Number(amount),
-      paidById: payer.id,
-      paidByName: payer.name,
-      groupId: group.id,
-      groupName: group.name,
-      category,
-      paymentMethod,
-      date,
+    const newExpId = addExpense({
+      title: expenseName,
+      amount: Number(amount) || 9000,
+      paidByName: 'Chinthani',
+      date: date,
+      category: category,
       hasReceipt: false,
-      notes: notes.trim(),
-      splits: group.members.map(mId => {
-        const mem = allMembers.find(m => m.id === mId) || { name: 'Member' };
-        return {
-          memberId: mId,
-          name: mem.shortName,
-          amount: Math.round(Number(amount) / group.members.length),
-          isPaid: mId === payer.id
-        };
-      })
+      notes: notes
     });
 
-    navigate(`/expenses/${expId}`);
+    navigate(`/expenses/${newExpId || 'exp_ceylon_bites'}`);
   };
 
   return (
-    <AppLayout
-      title="Add an Expense"
-      subtitle="Record an expense manually or snap a receipt using Smart OCR"
-      showActions={false}
-    >
-      <div className="max-w-2xl mx-auto space-y-6">
-        
-        {/* PROMINENT OCR FAST-TRACK HERO CARD */}
-        <div className="p-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 relative overflow-hidden group">
-          <div className="space-y-1.5 z-10">
-            <span className="badge-pill bg-white/20 text-white border border-white/30 text-[10px]">
-              <Sparkles className="w-3 h-3 text-amber-300" /> RECOMMENDED
-            </span>
-            <h3 className="text-xl font-extrabold tracking-tight">
-              Have a paper or digital receipt?
-            </h3>
-            <p className="text-xs text-indigo-100 max-w-sm">
-              Use Smart OCR to auto-extract items, taxes, and assign exact dishes to friends in seconds.
-            </p>
-          </div>
-
-          <Link
-            to="/receipt/upload"
-            className="btn-secondary !py-3 !px-5 text-xs font-bold text-slate-900 bg-white hover:bg-slate-50 shrink-0 z-10 shadow-lg group-hover:scale-105 transition-transform"
-          >
-            <Camera className="w-4 h-4 text-indigo-600" />
-            <span>Scan Receipt with OCR</span>
-          </Link>
+    <div className="space-y-6">
+      {/* 1. Page Header Row */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+            Add Expense
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            Weekend in Ella · Add a shared expense
+          </p>
         </div>
 
-        {/* OR MANUAL FORM CARD */}
-        <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-card space-y-5">
-          <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
-            <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-              Or Enter Expense Details
-            </h4>
-            <span className="text-xs text-slate-400">All amounts in LKR</span>
-          </div>
+        <Link
+          to="/receipt/upload"
+          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+        >
+          <Scan className="w-4 h-4 text-slate-600" />
+          <span>Scan Receipt</span>
+        </Link>
+      </div>
 
-          {error && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-              {error}
-            </div>
-          )}
+      {/* 2. Main Two-Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* LEFT COLUMN: Expense Details (~60%) */}
+        <form
+          onSubmit={handleSubmit}
+          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-5"
+        >
+          <span className="text-base font-bold text-slate-900 block">
+            Expense details
+          </span>
 
-          {/* Description */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Expense Description *
+          {/* Expense Name (Focused active purple border) */}
+          <div className="p-3 rounded-xl border-2 border-[#4338CA] bg-white transition-all shadow-2xs">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-[#4338CA] block">
+              Expense name
             </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => { setTitle(e.target.value); setError(''); }}
-              placeholder="e.g. Dinner at Ceylon Bites, TukTuk hire"
-              className="input-clean text-sm font-semibold"
-            />
-          </div>
-
-          {/* Amount & Currency */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Amount (LKR) *
-              </label>
-              <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-xs font-extrabold text-slate-400">
-                  Rs.
-                </span>
-                <input
-                  type="number"
-                  value={amount}
-                  onChange={(e) => { setAmount(e.target.value); setError(''); }}
-                  placeholder="0.00"
-                  className="input-clean pl-10 text-base font-extrabold text-slate-900"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Currency
-              </label>
-              <div className="input-clean text-sm font-bold bg-slate-100 text-slate-700 cursor-not-allowed">
-                LKR
-              </div>
-            </div>
-          </div>
-
-          {/* Who Paid & Group */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Who Paid?
-              </label>
-              <select
-                value={payerId}
-                onChange={(e) => setPayerId(e.target.value)}
-                className="input-clean text-xs font-semibold cursor-pointer"
-              >
-                {allMembers.map(m => (
-                  <option key={m.id} value={m.id}>
-                    {m.name} {m.isCurrentUser ? '(You)' : ''}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Which Group?
-              </label>
-              <select
-                value={groupId}
-                onChange={(e) => setGroupId(e.target.value)}
-                className="input-clean text-xs font-semibold cursor-pointer"
-              >
-                {groups.map(g => (
-                  <option key={g.id} value={g.id}>
-                    {g.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Category Chips */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-              Category
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {categories.map(cat => (
-                <button
-                  type="button"
-                  key={cat}
-                  onClick={() => setCategory(cat)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    category === cat
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Payment Method & Date */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Payment Method
-              </label>
-              <select
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="input-clean text-xs font-semibold cursor-pointer"
-              >
-                {paymentMethods.map(pm => (
-                  <option key={pm} value={pm}>{pm}</option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Date
-              </label>
+            <div className="flex items-center justify-between mt-1">
               <input
                 type="text"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="input-clean text-xs font-semibold"
+                required
+                value={expenseName}
+                onChange={(e) => setExpenseName(e.target.value)}
+                placeholder="e.g. Dinner at Ceylon Bites"
+                className="w-full text-xs sm:text-sm font-semibold text-slate-900 bg-transparent focus:outline-none"
               />
+              <Pencil className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+            </div>
+          </div>
+
+          {/* Amount & Currency Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Amount */}
+            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Amount
+              </label>
+              <div className="flex items-center justify-between mt-1">
+                <input
+                  type="text"
+                  required
+                  value={`LKR ${Number(amount || 0).toLocaleString()}.00`}
+                  onChange={(e) => {
+                    const num = e.target.value.replace(/\D/g, '');
+                    setAmount(num);
+                  }}
+                  className="w-full text-xs sm:text-sm font-bold text-slate-900 bg-transparent focus:outline-none"
+                />
+                <Pencil className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+              </div>
+            </div>
+
+            {/* Currency */}
+            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Currency
+              </label>
+              <div className="flex items-center justify-between mt-1">
+                <select
+                  value={currency}
+                  disabled
+                  className="w-full text-xs sm:text-sm text-slate-800 bg-transparent focus:outline-none cursor-not-allowed appearance-none pr-6"
+                >
+                  <option value="LKR">LKR</option>
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
+              </div>
+            </div>
+          </div>
+
+          {/* Paid by & Date Row */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Paid by */}
+            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Paid by
+              </label>
+              <div className="flex items-center justify-between mt-1">
+                <select
+                  value={paidBy}
+                  onChange={(e) => setPaidBy(e.target.value)}
+                  className="w-full text-xs sm:text-sm text-slate-800 bg-transparent focus:outline-none cursor-pointer appearance-none pr-6 font-medium"
+                >
+                  <option value="Chinthani · You">Chinthani · You</option>
+                  <option value="Kayoothini">Kayoothini</option>
+                  <option value="Ashan">Ashan</option>
+                  <option value="Daham">Daham</option>
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
+              </div>
+            </div>
+
+            {/* Date */}
+            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+              <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                Date
+              </label>
+              <div className="flex items-center justify-between mt-1">
+                <select
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="w-full text-xs sm:text-sm text-slate-800 bg-transparent focus:outline-none cursor-pointer appearance-none pr-6 font-medium"
+                >
+                  <option value="08 Oct 2026">08 Oct 2026</option>
+                  <option value="07 Oct 2026">07 Oct 2026</option>
+                  <option value="06 Oct 2026">06 Oct 2026</option>
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
+              </div>
+            </div>
+          </div>
+
+          {/* Category */}
+          <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              Category
+            </label>
+            <div className="flex items-center justify-between mt-1">
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full text-xs sm:text-sm text-slate-800 bg-transparent focus:outline-none cursor-pointer appearance-none pr-6 font-medium"
+              >
+                <option value="Food & drinks">Food & drinks</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Activities">Activities</option>
+              </select>
+              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" />
             </div>
           </div>
 
           {/* Notes */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+          <div className="p-3 rounded-xl border border-slate-200 bg-white transition-all shadow-2xs">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Notes
             </label>
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              rows={2}
-              placeholder="Add optional notes (e.g. dinner after hike)"
-              className="input-clean text-xs"
-            />
+            <div className="flex items-center justify-between mt-1">
+              <input
+                type="text"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Add contextual details for members"
+                className="w-full text-xs sm:text-sm text-slate-800 bg-transparent focus:outline-none"
+              />
+              <Pencil className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+            </div>
           </div>
 
-          {/* Action CTAs */}
-          <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          {/* Split Method Tabs */}
+          <div className="pt-2 space-y-2">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              {methods.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setSplitMethod(m)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                    splitMethod === m
+                      ? 'bg-[#EDE9FE] text-[#4338CA]'
+                      : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/80'
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+
+            <p className="text-[11px] text-slate-400">
+              Split method: {splitMethod} · 3 participants.{' '}
+              <button
+                type="button"
+                onClick={() => setShowGalleryModal(true)}
+                className="text-[#4338CA] font-semibold underline hover:text-[#3730A3]"
+              >
+                See the complete five-method state gallery
+              </button>{' '}
+              for editable allocations.
+            </p>
+          </div>
+
+          {/* Participant Split Allocations (matching active method) */}
+          <div className="space-y-3 pt-1">
+            {splitMethod === 'Equal' &&
+              addExpenseMockData.equalParticipants.map((p) => (
+                <div
+                  key={p.name}
+                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                      {p.initial}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        {p.name}
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        {p.label}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-slate-900">
+                    {p.amountFormatted}
+                  </span>
+                </div>
+              ))}
+
+            {splitMethod === 'Exact Amount' &&
+              addExpenseMockData.exactParticipants.map((p) => (
+                <div
+                  key={p.name}
+                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                      {p.initial}
+                    </div>
+                    <span className="text-xs font-bold text-slate-900">
+                      {p.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-slate-900">
+                      {p.amountFormatted}
+                    </span>
+                    <Pencil className="w-3.5 h-3.5 text-slate-400" />
+                  </div>
+                </div>
+              ))}
+
+            {splitMethod === 'Items' &&
+              addExpenseMockData.itemsParticipants.map((p) => (
+                <div
+                  key={p.name}
+                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                      {p.initial}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        {p.name}
+                      </div>
+                      <div className="text-[11px] text-slate-500 font-medium">
+                        {p.itemSummary}
+                      </div>
+                    </div>
+                  </div>
+                  <Pencil className="w-3.5 h-3.5 text-slate-400" />
+                </div>
+              ))}
+
+            {(splitMethod === 'Percentage' || splitMethod === 'Shares') &&
+              addExpenseMockData.equalParticipants.map((p) => (
+                <div
+                  key={p.name}
+                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                      {p.initial}
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">
+                        {p.name}
+                      </div>
+                      <div className="text-[10px] text-slate-400">
+                        {splitMethod === 'Percentage' ? '33.33%' : '1 share'}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-slate-900">
+                    LKR 3,000.00
+                  </span>
+                </div>
+              ))}
+          </div>
+
+          {/* Allocation Feedback Banner (Valid vs Invalid State from Figma) */}
+          {!isSimulatedInvalid ? (
+            /* VALID ALLOCATION STATE */
+            <div className="p-4 rounded-xl bg-[#E6F9F0] border border-[#A7F3D0] space-y-0.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0A854C]">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>✓ LKR 9,000.00 allocated</span>
+              </div>
+              <p className="text-[11px] text-[#0A854C] pl-5.5">
+                Your split must equal LKR 9,000.00
+              </p>
+            </div>
+          ) : (
+            /* IMMEDIATE INVALID FEEDBACK STATE (from Figma Images 1, 2, 3) */
+            <div className="space-y-3">
+              <div className="p-3.5 rounded-xl border-2 border-[#DC2626] bg-white flex items-start justify-between">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                    Allocated total
+                  </span>
+                  <div className="text-sm font-extrabold text-slate-900 mt-0.5">
+                    LKR 8,500.00
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#DC2626] block mt-0.5">
+                    LKR 500.00 remains unassigned.
+                  </span>
+                </div>
+                <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0" />
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#FECACA] flex items-center gap-2 text-xs font-bold text-[#DC2626]">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>Your split must equal LKR 9,000.00</span>
+              </div>
+            </div>
+          )}
+
+          {/* Interactive Simulation Switch for Testing Feedback */}
+          <div className="pt-1 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-100">
+            <span>Figma validation state test:</span>
             <button
               type="button"
-              onClick={() => navigate('/dashboard')}
-              className="btn-secondary !py-2.5 !px-5 text-xs font-bold"
+              onClick={() => setIsSimulatedInvalid(!isSimulatedInvalid)}
+              className="text-[#4338CA] font-bold hover:underline"
+            >
+              Toggle {isSimulatedInvalid ? 'Valid State' : 'Invalid Feedback State'}
+            </button>
+          </div>
+
+          {/* Form Action Buttons */}
+          <div className="flex items-center gap-3 pt-2">
+            <Link
+              to="/groups"
+              className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
             >
               Cancel
-            </button>
-
+            </Link>
             <button
               type="submit"
-              className="btn-primary !py-2.5 !px-6 text-xs font-bold flex items-center gap-1.5"
+              disabled={isSimulatedInvalid}
+              className={`px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-xs transition-all cursor-pointer ${
+                isSimulatedInvalid
+                  ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
+                  : 'bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A]'
+              }`}
             >
-              <span>Save Expense</span>
-              <ArrowRight className="w-4 h-4" />
+              Save Expense
             </button>
           </div>
         </form>
 
+        {/* RIGHT COLUMN: Live Split Total & Attach Receipt (~40%) */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* Card 1: Live split total */}
+          <div className="bg-[#EDE9FE]/50 rounded-2xl border border-[#DDD6FE] p-5 sm:p-6 space-y-4">
+            <div>
+              <span className="text-xs font-bold text-slate-700 block">
+                Live split total
+              </span>
+              <div className="text-3xl font-black text-slate-900 mt-1 tracking-tight">
+                {addExpenseMockData.liveSplit.totalFormatted}
+              </div>
+              <p className="text-xs text-slate-500 mt-1">
+                {addExpenseMockData.liveSplit.summarySub}
+              </p>
+            </div>
+
+            <div className="space-y-2.5 pt-2 border-t border-indigo-100">
+              {addExpenseMockData.liveSplit.shares.map((share) => (
+                <div
+                  key={share.label}
+                  className="flex items-center justify-between text-xs font-bold"
+                >
+                  <span className="text-slate-700">{share.label}</span>
+                  <span className="text-slate-900">{share.amountFormatted}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-[11px] text-slate-400 pt-1 leading-relaxed">
+              {addExpenseMockData.liveSplit.footnote}
+            </p>
+          </div>
+
+          {/* Card 2: Attach a receipt */}
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-3">
+            <span className="text-sm font-bold text-slate-900 block">
+              Attach a receipt
+            </span>
+
+            <Link
+              to="/receipt/upload"
+              className="w-full py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Upload className="w-4 h-4 text-slate-600" />
+              <span>Upload Receipt</span>
+            </Link>
+
+            <p className="text-[11px] text-slate-400 text-center">
+              Optional · JPG, PNG, WEBP or PDF
+            </p>
+          </div>
+        </div>
       </div>
-    </AppLayout>
+
+      {/* Complete Five-Method State Gallery Modal (Figma Images 1, 2, 3) */}
+      {showGalleryModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-8 space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="text-xl font-black text-slate-900">
+                  Five-Method State Gallery
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Reference allocation previews and immediate invalid feedback states
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowGalleryModal(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Gallery Tabs */}
+            <div className="space-y-6">
+              {/* Gallery Item 1: Equal split */}
+              <div className="p-4 rounded-2xl border border-slate-200 space-y-3 bg-slate-50/50">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">
+                  1. Equal split
+                </span>
+                <div className="space-y-2">
+                  {['Chinthani', 'Kayoothini', 'Ashan'].map((n) => (
+                    <div
+                      key={n}
+                      className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs font-bold"
+                    >
+                      <span className="text-slate-700">{n}</span>
+                      <div className="flex items-center gap-1.5 text-slate-900">
+                        <span>LKR 3,000.00</span>
+                        <Pencil className="w-3 h-3 text-slate-400" />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="p-3 rounded-xl bg-[#E6F9F0] text-[#0A854C] text-xs font-bold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>✓ Your split equals LKR 9,000.00</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Gallery Item 2: Items split */}
+              <div className="p-4 rounded-2xl border border-slate-200 space-y-3 bg-slate-50/50">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">
+                  2. Items split
+                </span>
+                <div className="space-y-2">
+                  {addExpenseMockData.itemsParticipants.map((p) => (
+                    <div
+                      key={p.name}
+                      className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs font-bold"
+                    >
+                      <div>
+                        <span className="text-slate-400 text-[10px] block">{p.name}</span>
+                        <span className="text-slate-900">{p.itemSummary}</span>
+                      </div>
+                      <Pencil className="w-3 h-3 text-slate-400" />
+                    </div>
+                  ))}
+                  <div className="p-3 rounded-xl bg-[#E6F9F0] text-[#0A854C] text-xs font-bold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>✓ Your split equals LKR 9,000.00</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Gallery Item 3: Exact Amount split */}
+              <div className="p-4 rounded-2xl border border-slate-200 space-y-3 bg-slate-50/50">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block">
+                  3. Exact Amount split
+                </span>
+                <div className="space-y-2">
+                  {addExpenseMockData.exactParticipants.map((p) => (
+                    <div
+                      key={p.name}
+                      className="p-3 rounded-xl border border-slate-200 bg-white flex items-center justify-between text-xs font-bold"
+                    >
+                      <span className="text-slate-700">{p.name}</span>
+                      <div className="flex items-center gap-1.5 text-slate-900">
+                        <span>{p.amountFormatted}</span>
+                        <Pencil className="w-3 h-3 text-slate-400" />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="p-3 rounded-xl bg-[#E6F9F0] text-[#0A854C] text-xs font-bold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>✓ Your split equals LKR 9,000.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowGalleryModal(false)}
+                className="px-5 py-2.5 rounded-xl bg-[#4338CA] text-white text-xs font-bold shadow-xs"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

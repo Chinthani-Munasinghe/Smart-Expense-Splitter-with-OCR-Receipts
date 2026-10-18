@@ -1,103 +1,99 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Layers, Plane, Home, Utensils, Heart, Package, ArrowRight } from 'lucide-react';
+import { Pencil, ArrowRight, Hand } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import OnboardingLayout from '../../components/onboarding/OnboardingLayout';
 
 export default function OnboardingStep1() {
   const navigate = useNavigate();
-  const { onboardingData, setOnboardingData } = useApp();
+  const { user, setUser, onboardingData, setOnboardingData } = useApp();
 
-  const [selected, setSelected] = useState(onboardingData.splitCategory || 'Trips & Vacations');
+  const [name, setName] = useState(user?.shortName || onboardingData?.name || 'Chinthani');
 
-  const categories = [
-    { id: 'Trips & Vacations', icon: Plane, label: 'Trips & Vacations', desc: 'Weekend getaways, road trips, flights & hotels' },
-    { id: 'Rent & Roommates', icon: Home, label: 'Rent & Roommates', desc: 'Apartment rent, wifi, electricity, house groceries' },
-    { id: 'Dinners & Drinks', icon: Utensils, label: 'Dinners & Drinks', desc: 'Group restaurant dinners, brunches, cafes' },
-    { id: 'Couples & Dates', icon: Heart, label: 'Couples & Dates', desc: 'Shared living, date nights, shared subscriptions' },
-    { id: 'Other Shared Costs', icon: Package, label: 'Other Shared Costs', desc: 'Events, projects, team outings' }
-  ];
+  const handleContinue = (e) => {
+    e.preventDefault();
+    if (!name.trim()) return;
 
-  const handleContinue = () => {
-    setOnboardingData(prev => ({ ...prev, splitCategory: selected }));
+    setUser(prev => ({
+      ...prev,
+      name: `${name} Munasinghe`,
+      shortName: name
+    }));
+
+    setOnboardingData(prev => ({
+      ...prev,
+      name
+    }));
+
     navigate('/onboarding/2');
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-xl w-full mx-auto space-y-8">
-        
-        {/* Progress Header */}
-        <div>
-          <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-            <span>Onboarding • Step 1 of 3</span>
-            <span className="text-indigo-600">33%</span>
+    <OnboardingLayout
+      step={1}
+      title="Let's get to know you"
+      subtitle="What should your friends call you?"
+      footerNote="You can change this anytime in settings."
+    >
+      <form onSubmit={handleContinue} className="space-y-5">
+        {/* Input Field: Name with active purple outline */}
+        <div className="relative rounded-xl border-2 border-[#4338CA] px-3.5 py-2.5 bg-white flex items-center justify-between shadow-2xs">
+          <div className="w-full">
+            <label className="block text-[11px] font-medium text-slate-400 select-none">
+              Name
+            </label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full text-sm font-semibold text-slate-900 bg-transparent outline-none pt-0.5"
+              placeholder="e.g. Chinthani"
+              required
+            />
           </div>
-          <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-            <div className="bg-indigo-600 h-full w-1/3 rounded-full transition-all duration-300"></div>
-          </div>
+          <Pencil className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
         </div>
 
-        {/* Content Card */}
-        <div className="bg-white p-6 sm:p-9 rounded-2xl border border-slate-200 shadow-card space-y-6">
-          <div>
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">Personalize Experience</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-              What do you primarily split?
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
-              We'll customize your defaults and receipt suggestions based on your main activity.
-            </p>
-          </div>
-
-          {/* Options Grid */}
-          <div className="space-y-3">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
-              const isSelected = selected === cat.id;
-              return (
-                <div
-                  key={cat.id}
-                  onClick={() => setSelected(cat.id)}
-                  className={`p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
-                    isSelected
-                      ? 'border-indigo-600 bg-indigo-50/50 shadow-xs ring-2 ring-indigo-600/10'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
-                    }`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-900">{cat.label}</h4>
-                      <p className="text-xs text-slate-500">{cat.desc}</p>
-                    </div>
-                  </div>
-                  <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
-                    isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
-                  }`}>
-                    {isSelected && <span className="w-2 h-2 rounded-full bg-white"></span>}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* CTA */}
-          <div className="pt-3">
-            <button
-              onClick={handleContinue}
-              className="btn-primary w-full !py-3.5 text-sm font-bold flex items-center justify-center gap-2"
+        {/* Welcome Greeting Lavender Card */}
+        <div className="p-5 rounded-2xl bg-[#F0EEFF] text-slate-900 space-y-2">
+          {/* Hand Icon */}
+          <div className="text-[#4338CA]">
+            <svg
+              className="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              <span>Continue to Step 2</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
           </div>
+
+          <h3 className="text-sm font-bold text-slate-900">
+            Nice to meet you, {name || 'friend'}.
+          </h3>
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            You're a few steps away from clearer shared expenses.
+          </p>
         </div>
 
-      </div>
-    </div>
+        {/* Continue Button */}
+        <div className="pt-2">
+          <button
+            type="submit"
+            className="w-full py-3.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>Continue</span>
+          </button>
+        </div>
+      </form>
+    </OnboardingLayout>
   );
 }

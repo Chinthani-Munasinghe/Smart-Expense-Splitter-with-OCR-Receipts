@@ -200,6 +200,15 @@ export const settlementOptimizationData = {
   savingsPercent: 66,
   
   // Before optimization: Messy web of 7 transactions
+  beforeDebts: [
+    { id: 'bd_1', from: 'Ashan', to: 'Chinthani', amount: 4200, note: 'Villa share remainder' },
+    { id: 'bd_2', from: 'Kayoothini', to: 'Chinthani', amount: 3750, note: 'Dinner split' },
+    { id: 'bd_3', from: 'Chinthani', to: 'Daham', amount: 2850, note: 'Cabin supplies' },
+    { id: 'bd_4', from: 'Daham', to: 'Ashan', amount: 1500, note: 'Train ticket balance' },
+    { id: 'bd_5', from: 'Kayoothini', to: 'Daham', amount: 800, note: 'TukTuk hire' },
+    { id: 'bd_6', from: 'Ashan', to: 'Daham', amount: 2100, note: 'Fuel & toll' },
+    { id: 'bd_7', from: 'Daham', to: 'Chinthani', amount: 6600, note: 'Sightseeing tour' }
+  ],
   beforeTransfers: [
     { from: 'Ashan', to: 'Chinthani', amount: 4200 },
     { from: 'Kayoothini', to: 'Chinthani', amount: 3750 },
@@ -214,39 +223,50 @@ export const settlementOptimizationData = {
   afterTransfers: [
     {
       id: 'tf_1',
-      from: 'Kayoothini Sivanantham',
-      fromId: 'usr_kayoothini',
-      to: 'Chinthani Munasinghe',
-      toId: 'usr_chinthani',
+      from: 'Chinthani',
+      fromId: 'usr_chinthani',
+      to: 'Kayoothini',
+      toId: 'usr_kayoothini',
       amount: 2500,
       currency: 'LKR',
-      method: 'Bank Transfer (Commercial Bank)',
+      method: 'Bank Transfer',
+      note: 'Optimized net settlement',
       status: 'Ready to Settle'
     },
     {
       id: 'tf_2',
-      from: 'Ashan Perera',
-      fromId: 'usr_ashan',
-      to: 'Chinthani Munasinghe',
-      toId: 'usr_chinthani',
-      amount: 4200,
+      from: 'Daham',
+      fromId: 'usr_daham',
+      to: 'Ashan',
+      toId: 'usr_ashan',
+      amount: 3775,
       currency: 'LKR',
-      method: 'Sampath Bank',
-      status: 'Pending'
+      method: 'Bank Transfer',
+      note: 'Direct clearance',
+      status: 'Ready to Settle'
     },
     {
       id: 'tf_3',
-      from: 'Daham Bandara',
-      fromId: 'usr_daham',
-      to: 'Chinthani Munasinghe',
-      toId: 'usr_chinthani',
-      amount: 800,
+      from: 'Kayoothini',
+      fromId: 'usr_kayoothini',
+      to: 'Ashan',
+      toId: 'usr_ashan',
+      amount: 1950,
       currency: 'LKR',
-      method: 'BOC Online',
-      status: 'Pending'
+      method: 'Bank Transfer',
+      note: 'Final group balance',
+      status: 'Ready to Settle'
     }
   ]
 };
+
+export const userTotalBalances = {
+  owedToYou: 7500,
+  youOwe: 2850,
+  netBalance: 4650,
+  currency: 'LKR'
+};
+
 
 export const initialHistory = [
   {
@@ -328,3 +348,411 @@ export const initialHistory = [
     reference: 'GRP-1044'
   }
 ];
+
+// ========================================================
+// CENTRALIZED DASHBOARD DATA (FIGMA SOURCE OF TRUTH)
+// ========================================================
+
+export const dashboardMetrics = [
+  {
+    id: 'you_owe',
+    label: 'YOU OWE',
+    amountFormatted: '-Rs. 2,850',
+    colorClass: 'text-[#DC2626]',
+    subtext: '2 outstanding payments',
+    iconType: 'arrow-up-right'
+  },
+  {
+    id: 'youre_owed',
+    label: "YOU'RE OWED",
+    amountFormatted: '+Rs. 7,500',
+    colorClass: 'text-[#0A854C]',
+    subtext: '3 people owe you',
+    iconType: 'arrow-down-left'
+  },
+  {
+    id: 'net_balance',
+    label: 'NET BALANCE',
+    amountFormatted: '+Rs. 4,650',
+    colorClass: 'text-[#0A854C]',
+    subtext: 'Across all your groups',
+    iconType: 'none'
+  },
+  {
+    id: 'active_groups',
+    label: 'ACTIVE GROUPS',
+    amountFormatted: '5',
+    colorClass: 'text-slate-900',
+    subtext: 'Shared moments, organized',
+    iconType: 'none'
+  }
+];
+
+export const spendingOverviewData = {
+  totalAmountFormatted: 'Rs. 30,250',
+  periodLabel: 'Your allocated spending · October 2026',
+  badgeLabel: 'This month',
+  caption: 'Date range · LKR · includes your share, not the entire group spend',
+  bars: [
+    { range: '1–5', label: 'Rs. 4,500', heightClass: 'h-[40%]', isPeak: false },
+    { range: '6–10', label: 'Rs. 7,500', heightClass: 'h-[68%]', isPeak: false },
+    { range: '11–15', label: 'Rs. 3,500', heightClass: 'h-[32%]', isPeak: false },
+    { range: '16–20', label: 'Rs. 9,000', heightClass: 'h-[92%]', isPeak: true },
+    { range: '21–25', label: 'Rs. 5,750', heightClass: 'h-[54%]', isPeak: false },
+    { range: '26–31', label: '—', heightClass: 'h-[4%]', isPeak: false }
+  ]
+};
+
+export const dashboardGroups = [
+  {
+    id: 'weekend-in-ella',
+    name: 'Weekend in Ella',
+    membersCount: 4,
+    totalFormatted: 'Rs. 125,450',
+    image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&auto=format&fit=crop&q=80',
+    alt: 'Weekend in Ella tea hills',
+    badgeType: 'owed',
+    badgeText: 'Owed +Rs. 7,500',
+    link: '/groups/weekend-in-ella'
+  },
+  {
+    id: 'apartment-expenses',
+    name: 'Apartment Expenses',
+    membersCount: 3,
+    totalFormatted: 'Rs. 42,600',
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80',
+    alt: 'Apartment interior living room',
+    badgeType: 'owe',
+    badgeText: 'Owe -Rs. 1,850',
+    link: '/groups/weekend-in-ella'
+  }
+];
+
+export const dashboardRecentActivity = [
+  {
+    id: 'act_1',
+    initial: 'K',
+    title: 'Kayoothini settled Rs. 2,500',
+    timeSubtitle: 'Weekend in Ella · 12 minutes ago',
+    type: 'paid',
+    rightContent: '✓ Paid'
+  },
+  {
+    id: 'act_2',
+    initial: 'C',
+    title: 'You added Ceylon Bites',
+    timeSubtitle: 'Item split · 38 minutes ago',
+    type: 'amount',
+    rightContent: 'Rs. 12,000'
+  },
+  {
+    id: 'act_3',
+    initial: 'A',
+    title: 'Ashan uploaded a receipt',
+    timeSubtitle: 'Ella Cafe · 2 hours ago',
+    type: 'none',
+    rightContent: null
+  }
+];
+
+export const dashboardOutstandingBalances = [
+  {
+    id: 'bal_1',
+    initial: 'K',
+    title: 'You → Kayoothini',
+    subtitle: 'Weekend in Ella · Pay',
+    amountFormatted: 'Rs. 2,500',
+    colorClass: 'text-[#DC2626]'
+  },
+  {
+    id: 'bal_2',
+    initial: 'A',
+    title: 'Ashan → You',
+    subtitle: 'Weekend in Ella · Receive',
+    amountFormatted: 'Rs. 1,250',
+    colorClass: 'text-[#0A854C]'
+  },
+  {
+    id: 'bal_3',
+    initial: 'D',
+    title: 'Dhanushan → You',
+    subtitle: 'University Trip · Receive',
+    amountFormatted: 'Rs. 3,750',
+    colorClass: 'text-[#0A854C]'
+  }
+];
+
+export const dashboardRecentExpenses = [
+  {
+    id: 'exp_1',
+    title: 'Ceylon Bites',
+    subtitle: 'Weekend in Ella · Chinthani paid · 08 Oct 2026',
+    amountFormatted: 'Rs. 12,000'
+  },
+  {
+    id: 'exp_2',
+    title: 'Highland Hotel',
+    subtitle: 'Weekend in Ella · Chinthani paid · 07 Oct 2026',
+    amountFormatted: 'Rs. 24,500'
+  },
+  {
+    id: 'exp_3',
+    title: 'City Super',
+    subtitle: 'Apartment Expenses · Rashika paid · 06 Oct 2026',
+    amountFormatted: 'Rs. 6,420'
+  }
+];
+
+// ========================================================
+// CENTRALIZED GROUPS DATA (FIGMA SOURCE OF TRUTH)
+// ========================================================
+
+export const allGroupsList = [
+  {
+    id: 'weekend-in-ella',
+    name: 'Weekend in Ella',
+    membersCount: 4,
+    activitySubtitle: 'Today · Kayoothini added dinner',
+    totalSpending: 'Rs. 125,450',
+    badgeType: 'owed',
+    badgeText: 'Owed +Rs. 7,500',
+    memberAvatars: ['C', 'K', 'A', 'D'],
+    image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&auto=format&fit=crop&q=80',
+    description: 'A weekend of tea trails, good food and shared memories.',
+    category: 'Travel'
+  },
+  {
+    id: 'apartment-expenses',
+    name: 'Apartment Expenses',
+    membersCount: 3,
+    activitySubtitle: 'Yesterday · City Super groceries',
+    totalSpending: 'Rs. 42,600',
+    badgeType: 'owe',
+    badgeText: 'Owe -Rs. 1,850',
+    memberAvatars: ['C', 'R', 'A'],
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80',
+    description: 'Rent, fiber wifi, utilities, and domestic supplies for 4B Colombo.',
+    category: 'Home & Living'
+  },
+  {
+    id: 'birthday-dinner',
+    name: 'Birthday Dinner',
+    membersCount: 6,
+    activitySubtitle: '07 Oct · All payments recorded',
+    totalSpending: 'Rs. 12,600',
+    badgeType: 'settled',
+    badgeText: 'Settled',
+    memberAvatars: ['C', 'K', 'A', 'D'],
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80',
+    description: 'Birthday celebration banquet at Park Street Mews.',
+    category: 'Dining & Outing'
+  },
+  {
+    id: 'university-trip',
+    name: 'University Trip',
+    membersCount: 8,
+    activitySubtitle: '06 Oct · Senith added transport',
+    totalSpending: 'Rs. 35,800',
+    badgeType: 'owe',
+    badgeText: 'Owe -Rs. 4,500',
+    memberAvatars: ['C', 'K', 'S', 'D'],
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80',
+    description: 'Annual faculty field visit and scenic hill trip.',
+    category: 'Travel'
+  }
+];
+
+export const groupOverviewStats = {
+  totalSpent: 'Rs. 125,450',
+  totalSpentSub: 'All group expenses',
+  yourBalance: '+Rs. 7,500',
+  yourBalanceSub: 'Outstanding · net owed to you',
+  youPaid: 'Rs. 42,500',
+  youPaidSub: 'Gross payments for the group',
+  youOweShare: 'Rs. 35,000',
+  youOweShareSub: 'Your allocated share, not debt'
+};
+
+export const groupRecentExpensesList = [
+  {
+    id: 'gexp_1',
+    title: 'Hotel · Chinthani paid',
+    description: 'Highland Hotel · You owe Rs. 6,125 allocated share',
+    amountFormatted: 'Rs. 24,500'
+  },
+  {
+    id: 'gexp_2',
+    title: 'Dinner · Kayoothini paid',
+    description: 'Ceylon Bites · You owe Rs. 2,187.50 allocated share',
+    amountFormatted: 'Rs. 8,750'
+  },
+  {
+    id: 'gexp_3',
+    title: 'Taxi · Ashan paid',
+    description: 'Transport · You owe Rs. 712.50 allocated share',
+    amountFormatted: 'Rs. 2,850'
+  }
+];
+
+export const groupMembersData = [
+  {
+    id: 'usr_chinthani',
+    name: 'Chinthani',
+    email: 'chinthani@example.com',
+    role: 'Admin',
+    balanceFormatted: '+Rs. 7,500',
+    isPositive: true,
+    initial: 'C'
+  },
+  {
+    id: 'usr_kayoothini',
+    name: 'Kayoothini',
+    email: 'kayoothini@example.com',
+    role: 'Member',
+    balanceFormatted: '-Rs. 2,500',
+    isPositive: false,
+    initial: 'K'
+  },
+  {
+    id: 'usr_ashan',
+    name: 'Ashan',
+    email: 'ashan@example.com',
+    role: 'Member',
+    balanceFormatted: '+Rs. 1,250',
+    isPositive: true,
+    initial: 'A'
+  },
+  {
+    id: 'usr_daham',
+    name: 'Daham',
+    email: 'daham@example.com',
+    role: 'Member',
+    balanceFormatted: '-Rs. 6,250',
+    isPositive: false,
+    initial: 'D'
+  }
+];
+
+// ========================================================
+// CENTRALIZED EXPENSES DATA (FIGMA SOURCE OF TRUTH)
+// ========================================================
+
+export const addExpenseMockData = {
+  expenseName: 'Dinner at Ceylon Bites',
+  groupName: 'Weekend in Ella',
+  totalAmount: 9000,
+  formattedAmount: 'LKR 9,000.00',
+  currency: 'LKR',
+  paidBy: 'Chinthani · You',
+  date: '08 Oct 2026',
+  category: 'Food & drinks',
+  notes: 'Dinner after the tea trail. Split equally between three.',
+  
+  // Equal split default
+  equalParticipants: [
+    { name: 'Chinthani', label: 'Included · 1 equal share', amountFormatted: 'LKR 3,000.00', initial: 'C' },
+    { name: 'Kayoothini', label: 'Included · 1 equal share', amountFormatted: 'LKR 3,000.00', initial: 'K' },
+    { name: 'Ashan', label: 'Included · 1 equal share', amountFormatted: 'LKR 3,000.00', initial: 'A' }
+  ],
+
+  // Exact amount splits
+  exactParticipants: [
+    { name: 'Chinthani', amountFormatted: 'LKR 3,750.00', initial: 'C' },
+    { name: 'Kayoothini', amountFormatted: 'LKR 3,000.00', initial: 'K' },
+    { name: 'Ashan', amountFormatted: 'LKR 2,250.00', initial: 'A' }
+  ],
+
+  // Items split
+  itemsParticipants: [
+    { name: 'Chinthani', itemSummary: 'Kottu + Pizza → LKR 3,750.00', initial: 'C' },
+    { name: 'Kayoothini', itemSummary: 'Pizza + sides → LKR 3,000.00', initial: 'K' },
+    { name: 'Ashan', itemSummary: 'Salad + drinks → LKR 2,250.00', initial: 'A' }
+  ],
+
+  // Live split summary
+  liveSplit: {
+    totalFormatted: 'LKR 9,000.00',
+    summarySub: 'Chinthani paid · 3 people share',
+    shares: [
+      { label: "Chinthani's own share", amountFormatted: 'LKR 3,000.00' },
+      { label: 'Kayoothini → Chinthani', amountFormatted: 'LKR 3,000.00' },
+      { label: 'Ashan → Chinthani', amountFormatted: 'LKR 3,000.00' }
+    ],
+    footnote: "Daham belongs to the group but isn't included in this expense."
+  }
+};
+
+export const expenseDetailsMockData = {
+  id: 'exp_ceylon_bites',
+  title: 'Ceylon Bites',
+  subtitle: 'Weekend in Ella · 08 Oct 2026 · Food & drinks',
+  totalAmountFormatted: 'LKR 12,000.00',
+  status: 'Unsettled',
+  payerText: 'Chinthani paid',
+  payerSubtext: '08 Oct 2026 · LKR · Item-based split',
+  reviewedNote: 'Reviewed receipt: Draft LKR 11,500.00 → corrected LKR 12,000.00. Added a missing LKR 1,450.00 dessert and removed the spurious -LKR 500.00 discount.',
+  
+  items: [
+    { name: 'Chicken Kottu', assignedTo: 'Chinthani', amount: 'LKR 1,250.00' },
+    { name: 'French Fries', assignedTo: 'Chinthani LKR 200.00 · Kayoothini LKR 600.00', amount: 'LKR 800.00' },
+    { name: 'Pizza', assignedTo: 'Chinthani + Kayoothini · LKR 1,800.00 each', amount: 'LKR 3,600.00' },
+    { name: 'Coke', assignedTo: 'Ashan', amount: 'LKR 450.00' },
+    { name: 'Salad', assignedTo: 'Kayoothini LKR 700.00 · Ashan LKR 500.00', amount: 'LKR 1,200.00' },
+    { name: 'Coffee', assignedTo: 'Ashan', amount: 'LKR 1,250.00' },
+    { name: 'Chocolate Dessert', assignedTo: 'Ashan · Added during review', amount: 'LKR 1,450.00' }
+  ],
+
+  activity: [
+    { title: 'Chinthani added the expense', time: 'Today · 6:42 PM' },
+    { title: 'Chinthani corrected the receipt', time: 'Today · 6:48 PM · All changes retained' }
+  ],
+
+  memberShares: [
+    {
+      initial: 'C',
+      title: 'Chinthani · Paid LKR 12,000.00',
+      breakdown: 'Items LKR 3,250.00 + Tax LKR 400.00 + Tip LKR 400.00',
+      totalFormatted: 'LKR 4,050.00'
+    },
+    {
+      initial: 'K',
+      title: 'Kayoothini → Chinthani',
+      breakdown: 'Items LKR 3,100.00 + Tax LKR 350.00 + Tip LKR 300.00',
+      totalFormatted: 'LKR 3,750.00'
+    },
+    {
+      initial: 'A',
+      title: 'Ashan → Chinthani',
+      breakdown: 'Items LKR 3,650.00 + Tax LKR 250.00 + Tip LKR 300.00',
+      totalFormatted: 'LKR 4,200.00'
+    }
+  ],
+
+  calculationDetails: 'Custom tax allocation totals LKR 1,000.00. Tip allocation totals LKR 1,000.00. Member totals sum to LKR 12,000.00; no rounding adjustment required.',
+
+  settlements: [
+    { title: 'Kayoothini owes Chinthani', amount: 'LKR 3,750.00' },
+    { title: 'Ashan owes Chinthani', amount: 'LKR 4,200.00' }
+  ],
+
+  receiptPaper: {
+    merchant: 'CEYLON BITES',
+    locationDate: 'ELLA · 08 OCT 2026 · RECEIPT #0842',
+    lineItems: [
+      { name: 'Chicken Kottu', price: 'LKR 1,250.00' },
+      { name: 'French Fries', price: 'LKR 800.00' },
+      { name: 'Pizza', price: 'LKR 3,600.00' },
+      { name: 'Coke', price: 'LKR 450.00' },
+      { name: 'Salad', price: 'LKR 1,200.00' },
+      { name: 'Coffee', price: 'LKR 1,250.00' }
+    ],
+    subtotal: 'LKR 10,000.00',
+    discount: '-LKR 500.00',
+    tax: 'LKR 1,000.00',
+    tip: 'LKR 1,000.00',
+    total: 'LKR 11,500.00'
+  }
+};
+
+
+

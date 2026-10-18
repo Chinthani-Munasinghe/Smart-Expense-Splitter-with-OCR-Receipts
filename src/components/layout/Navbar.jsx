@@ -1,15 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Layers } from 'lucide-react';
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
-      <div className="container-custom flex items-center justify-between h-20">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all select-none">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 text-decoration-none group">
-          <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20 group-hover:scale-105 transition-transform">
-            <Layers className="w-5 h-5" />
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-xl bg-[#4338CA] flex items-center justify-center text-white shadow-2xs">
+            <svg
+              className="w-4 h-4 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
           </div>
           <span className="text-xl font-bold tracking-tight text-slate-900 font-sans">
             smartsplit
@@ -17,24 +29,24 @@ export default function Navbar() {
         </Link>
 
         {/* Center Nav Links */}
-        <nav className="hidden md:flex items-center gap-8 text-[15px] font-medium text-slate-600">
-          <a href="#features" className="hover:text-indigo-600 transition-colors">Features</a>
-          <a href="#how-it-works" className="hover:text-indigo-600 transition-colors">How It Works</a>
-          <a href="#scenarios" className="hover:text-indigo-600 transition-colors">Scenarios</a>
-          <a href="#security" className="hover:text-indigo-600 transition-colors">Security</a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#features" className="hover:text-slate-900 transition-colors">Features</a>
+          <a href="#how-it-works" className="hover:text-slate-900 transition-colors">How It Works</a>
+          <a href="#scenarios" className="hover:text-slate-900 transition-colors">Scenarios</a>
+          <a href="#security" className="hover:text-slate-900 transition-colors">Security</a>
         </nav>
 
         {/* Right CTA */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <Link
-            to="/signup"
-            className="hidden sm:inline-flex text-[15px] font-semibold text-slate-700 hover:text-slate-900 px-3 py-2 transition-colors"
+            to="/login"
+            className="text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 px-3 py-2 transition-colors"
           >
             Sign In
           </Link>
           <Link
             to="/signup"
-            className="btn-primary text-sm sm:text-[15px] !py-2.5 !px-5"
+            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] text-white font-bold text-xs sm:text-sm shadow-2xs transition-all"
           >
             Start Splitting
           </Link>
