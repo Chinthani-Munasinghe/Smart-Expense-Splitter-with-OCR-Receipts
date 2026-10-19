@@ -110,9 +110,12 @@ export default function App() {
 
           {/* Screen 23 - Settings */}
           <Route path="/settings" element={<SettingsPage />} />
+        
+
+        {/* Screen 24 - Notifications */}
+        <Route path="/notifications" element={<NotificationsPage />} />
         </Route>
 
-        <Route path="/notifications" element={<NotificationsPage />}/>
     
 
         {/* Fallback route */}
