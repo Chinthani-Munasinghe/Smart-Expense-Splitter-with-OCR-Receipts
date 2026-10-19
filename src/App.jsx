@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import AppLayout from './components/layout/AppLayout';
+import NotificationsPage from './pages/11-Notifications/NotificationsPage';
 
 // Screen 01 - Landing
 import LandingPage from './pages/01-Landing/LandingPage';
@@ -110,6 +111,9 @@ export default function App() {
           {/* Screen 23 - Settings */}
           <Route path="/settings" element={<SettingsPage />} />
         </Route>
+
+        <Route path="/notifications" element={<NotificationsPage />}/>
+    
 
         {/* Fallback route */}
         <Route path="*" element={<Navigate to="/" replace />} />

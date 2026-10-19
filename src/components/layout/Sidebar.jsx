@@ -25,7 +25,7 @@ export default function Sidebar() {
   ];
 
   const secondaryNav = [
-    { label: 'Notifications', to: '/history', icon: Bell },
+    { label: 'Notifications', to: '/notifications', icon: Bell  },
     { label: 'Help & Support', to: '/history', icon: HelpCircle },
     { label: 'Settings', to: '/settings', icon: Settings }
   ];
