@@ -3,6 +3,7 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import AppLayout from './components/layout/AppLayout';
 import NotificationsPage from './pages/11-Notifications/NotificationsPage';
+import HelpSupportPage from './pages/12-HelpSupport/HelpSupportPage';
 
 // Screen 01 - Landing
 import LandingPage from './pages/01-Landing/LandingPage';
@@ -114,6 +115,9 @@ export default function App() {
 
         {/* Screen 24 - Notifications */}
         <Route path="/notifications" element={<NotificationsPage />} />
+
+        <Route path="/help" element={<HelpSupportPage />} />
+        
         </Route>
 
     
