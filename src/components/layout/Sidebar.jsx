@@ -8,6 +8,7 @@ import {
   History,
   Bell,
   HelpCircle,
+  Info,
   Settings
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -27,6 +28,7 @@ export default function Sidebar() {
   const secondaryNav = [
     { label: 'Notifications', to: '/notifications', icon: Bell  },
     { label: 'Help & Support', to: '/help', icon: HelpCircle },
+    { label: 'About', to: '/about', icon: Info },
     { label: 'Settings', to: '/settings', icon: Settings }
   ];
 
