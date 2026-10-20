@@ -4,6 +4,7 @@ import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/Footer';
 import HeroInteractiveWidget from '../../components/landing/HeroInteractiveWidget';
 import Hero3DShowcase from '../../components/landing/Hero3DShowcase';
+import HowItWorksInteractive from '../../components/landing/HowItWorksInteractive';
 import InteractiveOCRScanner from '../../components/landing/InteractiveOCRScanner';
 import InteractiveSplitCalculator from '../../components/landing/InteractiveSplitCalculator';
 import {
@@ -216,49 +217,11 @@ export default function LandingPage() {
 
       {/* ========================================================
           SECTION 2 — HOW IT WORKS
-          "Three steps. Zero guesswork."
+          "Three steps. Zero guesswork." (Interactive & Animated)
           ======================================================== */}
       <section id="how-it-works" className="py-16 md:py-24 border-b border-slate-100 bg-white scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-left space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-              HOW IT WORKS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Three steps. Zero guesswork.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
-              <span className="text-2xl font-black text-slate-900 block">01</span>
-              <h3 className="text-base font-bold text-slate-900">Capture it</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Snap a photo of the paper receipt or upload an invoice.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
-              <span className="text-2xl font-black text-slate-900 block">02</span>
-              <h3 className="text-base font-bold text-slate-900">Split it</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Assign items to who actually ordered them. Tax & tip calculate automatically.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
-              <span className="text-2xl font-black text-slate-900 block">03</span>
-              <h3 className="text-base font-bold text-slate-900">Settle it</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                One tap to simplify group debts down to the fewest payments.
-              </p>
-            </div>
-          </div>
-
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <HowItWorksInteractive />
         </div>
       </section>
 
