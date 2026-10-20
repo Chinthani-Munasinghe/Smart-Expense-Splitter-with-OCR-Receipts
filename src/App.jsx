@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import AppLayout from './components/layout/AppLayout';
+import BackToTop from './components/layout/BackToTop';
 import NotificationsPage from './pages/11-Notifications/NotificationsPage';
 import HelpSupportPage from './pages/12-HelpSupport/HelpSupportPage';
 
@@ -60,6 +61,7 @@ export default function App() {
   return (
     <AppProvider>
       <ScrollToTop />
+      <BackToTop />
       <Routes>
         {/* Screen 01 - Landing Page */}
         <Route path="/" element={<LandingPage />} />
