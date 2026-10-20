@@ -58,7 +58,7 @@ export default function Hero3DShowcase() {
   const [activeHotspot, setActiveHotspot] = useState(HOTSPOTS[0]);
 
   return (
-    <section className="py-16 md:py-24 border-b border-slate-100 bg-gradient-to-b from-[#FAFAFE] to-white relative overflow-hidden select-none">
+    <section id="features" className="py-16 md:py-24 border-b border-slate-100 bg-gradient-to-b from-[#FAFAFE] to-white relative overflow-hidden select-none scroll-mt-20">
       {/* Background ambient lighting */}
       <div className="glow-orb glow-orb-indigo w-96 h-96 top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 opacity-30" />
       <div className="glow-orb glow-orb-emerald w-80 h-80 top-1/2 right-1/4 -translate-y-1/2 opacity-25" />
@@ -69,7 +69,7 @@ export default function Hero3DShowcase() {
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Interactive Visual Architecture</span>
+            <span>Core Features & Interactive Architecture</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
             How SmartSplit connects every expense in real-time

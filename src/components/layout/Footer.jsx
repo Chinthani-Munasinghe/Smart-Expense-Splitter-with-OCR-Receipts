@@ -40,7 +40,7 @@ export default function Footer() {
             <div>
               <span className="font-bold text-slate-900 block mb-3 text-xs">Product</span>
               <ul className="space-y-2 text-slate-500">
-                <li><a href="#features" className="hover:text-slate-900 transition-colors">Features</a></li>
+                <li><a href="#features" onClick={(e) => { e.preventDefault(); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); window.history.pushState(null, '', '#features'); }} className="hover:text-slate-900 transition-colors">Features</a></li>
                 <li><Link to="/receipt/upload" className="hover:text-slate-900 transition-colors">OCR Scanner</Link></li>
                 <li><Link to="/settlement/smart" className="hover:text-slate-900 transition-colors">Smart Split</Link></li>
                 <li><Link to="/dashboard" className="hover:text-slate-900 transition-colors">Analytics</Link></li>
@@ -51,9 +51,9 @@ export default function Footer() {
             <div>
               <span className="font-bold text-slate-900 block mb-3 text-xs">Company</span>
               <ul className="space-y-2 text-slate-500">
-                <li><a href="#privacy" className="hover:text-slate-900 transition-colors">Privacy</a></li>
-                <li><a href="#terms" className="hover:text-slate-900 transition-colors">Terms</a></li>
-                <li><a href="#support" className="hover:text-slate-900 transition-colors">Contact Support</a></li>
+                <li><a href="#privacy" onClick={(e) => { e.preventDefault(); document.getElementById('security')?.scrollIntoView({ behavior: 'smooth' }); window.history.pushState(null, '', '#privacy'); }} className="hover:text-slate-900 transition-colors">Privacy</a></li>
+                <li><a href="#security" onClick={(e) => { e.preventDefault(); document.getElementById('security')?.scrollIntoView({ behavior: 'smooth' }); window.history.pushState(null, '', '#security'); }} className="hover:text-slate-900 transition-colors">Security</a></li>
+                <li><Link to="/help" className="hover:text-slate-900 transition-colors">Contact Support</Link></li>
               </ul>
             </div>
           </div>

@@ -2,6 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Navbar() {
+  const handleScrollTo = (e, targetId) => {
+    e.preventDefault();
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      window.history.pushState(null, '', `#${targetId}`);
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all select-none">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
@@ -30,10 +39,34 @@ export default function Navbar() {
 
         {/* Center Nav Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="#features" className="hover:text-slate-900 transition-colors">Features</a>
-          <a href="#how-it-works" className="hover:text-slate-900 transition-colors">How It Works</a>
-          <a href="#scenarios" className="hover:text-slate-900 transition-colors">Scenarios</a>
-          <a href="#security" className="hover:text-slate-900 transition-colors">Security</a>
+          <a
+            href="#features"
+            onClick={(e) => handleScrollTo(e, 'features')}
+            className="hover:text-slate-900 transition-colors"
+          >
+            Features
+          </a>
+          <a
+            href="#how-it-works"
+            onClick={(e) => handleScrollTo(e, 'how-it-works')}
+            className="hover:text-slate-900 transition-colors"
+          >
+            How It Works
+          </a>
+          <a
+            href="#scenarios"
+            onClick={(e) => handleScrollTo(e, 'scenarios')}
+            className="hover:text-slate-900 transition-colors"
+          >
+            Scenarios
+          </a>
+          <a
+            href="#security"
+            onClick={(e) => handleScrollTo(e, 'security')}
+            className="hover:text-slate-900 transition-colors"
+          >
+            Security
+          </a>
         </nav>
 
         {/* Right CTA */}

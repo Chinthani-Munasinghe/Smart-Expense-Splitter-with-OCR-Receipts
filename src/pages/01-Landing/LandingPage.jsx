@@ -218,7 +218,7 @@ export default function LandingPage() {
           SECTION 2 — HOW IT WORKS
           "Three steps. Zero guesswork."
           ======================================================== */}
-      <section id="how-it-works" className="py-16 md:py-24 border-b border-slate-100 bg-white">
+      <section id="how-it-works" className="py-16 md:py-24 border-b border-slate-100 bg-white scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-left space-y-2">
@@ -596,7 +596,7 @@ export default function LandingPage() {
           SECTION 8 — REAL SCENARIOS
           "For the people you do life with."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-white">
+      <section id="scenarios" className="py-16 md:py-24 border-b border-slate-100 bg-white scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-left space-y-2">
@@ -659,17 +659,18 @@ export default function LandingPage() {
       </section>
 
       {/* ========================================================
-          SECTION 9 — PRIVACY FIRST
+          SECTION 9 — PRIVACY FIRST & SECURITY
           "Shared with your group. Not the world."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE]">
+      <section id="security" className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE] scroll-mt-20 relative">
+        <span id="privacy" className="absolute -top-20" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                PRIVACY FIRST
+                PRIVACY & SECURITY
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 Shared with your group.<br />
