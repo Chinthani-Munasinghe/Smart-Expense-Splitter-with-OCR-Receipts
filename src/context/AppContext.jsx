@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useMemo } from 'react';
+import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
 import {
   currentUser as defaultUser,
   allMembers,
@@ -8,6 +8,7 @@ import {
   settlementOptimizationData,
   initialHistory
 } from '../data/mockData';
+import authApi, { authStorage } from '../services/authApi';
 
 const AppContext = createContext(null);
 
@@ -15,6 +16,38 @@ export function AppProvider({ children }) {
   // User & Auth State
   const [user, setUser] = useState(defaultUser);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
+
+  // Restore authenticated session from backend on page refresh
+  useEffect(() => {
+    let isMounted = true;
+    async function restoreSession() {
+      const token = authStorage.getToken();
+      if (!token) return;
+
+      try {
+        const response = await authApi.getMe();
+        if (isMounted && response?.user) {
+          setUser((prev) => ({
+            ...prev,
+            id: response.user.id,
+            name: response.user.name,
+            shortName: response.user.name.split(' ')[0],
+            email: response.user.email,
+            avatar: response.user.avatar_url || prev.avatar
+          }));
+          setIsAuthenticated(true);
+        }
+      } catch (err) {
+        // Token invalid or expired: clear stale token gracefully
+        authStorage.clearToken();
+      }
+    }
+
+    restoreSession();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Onboarding State
   const [onboardingData, setOnboardingData] = useState({

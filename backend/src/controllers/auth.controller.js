@@ -70,7 +70,8 @@ export const getMe = asyncHandler(async (req, res) => {
  * POST /api/auth/logout
  */
 export const logout = asyncHandler(async (req, res) => {
-  res.clearCookie('token', getCookieOptions());
+  const { maxAge, ...clearOptions } = getCookieOptions();
+  res.clearCookie('token', clearOptions);
 
   res.status(200).json({
     success: true,
