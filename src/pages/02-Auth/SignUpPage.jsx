@@ -11,13 +11,14 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import authApi from '../../services/authApi';
 import AuthLeftHero from '../../components/auth/AuthLeftHero';
 import GoogleButton from '../../components/auth/GoogleButton';
 
 export default function SignUpPage({ defaultMode }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { setUser } = useApp();
+  const { setUser, setIsAuthenticated } = useApp();
 
   // Determine initial mode based on prop or route pathname
   const initialMode = defaultMode || (location.pathname === '/login' ? 'login' : 'signup');
@@ -73,8 +74,13 @@ export default function SignUpPage({ defaultMode }) {
 
     if (!formData.password) {
       newErrors.password = 'Password is required';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
+    } else if (mode === 'signup' && formData.password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters';
+    } else if (
+      mode === 'signup' &&
+      !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)
+    ) {
+      newErrors.password = 'Must include uppercase, lowercase, and a number';
     }
 
     if (mode === 'signup') {
@@ -97,41 +103,97 @@ export default function SignUpPage({ defaultMode }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Submission handler
-  const handleSubmit = (e) => {
+  // Submission handler connecting React UI to Express + PostgreSQL Auth API
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isLoading) return; // Prevent duplicate submissions
     if (!validateForm()) return;
 
     setIsLoading(true);
+    setErrors({});
 
-    if (mode === 'login') {
-      // Login flow: Authenticate locally -> navigate to /dashboard
-      setTimeout(() => {
+    try {
+      if (mode === 'login') {
+        const result = await authApi.login({
+          email: formData.email,
+          password: formData.password
+        });
+
         setUser((prev) => ({
           ...prev,
-          email: formData.email
+          id: result.user.id,
+          name: result.user.name,
+          shortName: result.user.name.split(' ')[0],
+          email: result.user.email,
+          avatar: result.user.avatar_url || prev.avatar
         }));
+        setIsAuthenticated(true);
         setIsLoading(false);
         setSuccessToast('Signed in successfully! Redirecting...');
         setTimeout(() => {
           navigate('/dashboard');
         }, 500);
-      }, 700);
-    } else {
-      // Sign Up flow: Register locally -> navigate to /onboarding/1
-      setTimeout(() => {
+      } else {
+        const result = await authApi.register({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password
+        });
+
         setUser((prev) => ({
           ...prev,
-          name: formData.name + ' Munasinghe',
-          shortName: formData.name,
-          email: formData.email
+          id: result.user.id,
+          name: result.user.name,
+          shortName: result.user.name.split(' ')[0],
+          email: result.user.email,
+          avatar: result.user.avatar_url || prev.avatar
         }));
+        setIsAuthenticated(true);
         setIsLoading(false);
         setSuccessToast('Account created! Welcome to SmartSplit.');
         setTimeout(() => {
           navigate('/onboarding/1');
         }, 500);
-      }, 700);
+      }
+    } catch (err) {
+      setIsLoading(false);
+
+      if (err.isNetworkError) {
+        // Resilient fallback for preview when PostgreSQL/Backend server is offline
+        console.warn('[Auth] Backend server offline. Falling back to local preview mode.');
+        if (mode === 'login') {
+          setUser((prev) => ({
+            ...prev,
+            email: formData.email
+          }));
+          setIsAuthenticated(true);
+          setSuccessToast('Signed in (Local Offline Mode)! Redirecting...');
+          setTimeout(() => navigate('/dashboard'), 500);
+        } else {
+          setUser((prev) => ({
+            ...prev,
+            name: formData.name + ' Munasinghe',
+            shortName: formData.name,
+            email: formData.email
+          }));
+          setIsAuthenticated(true);
+          setSuccessToast('Account created (Local Offline Mode)! Redirecting...');
+          setTimeout(() => navigate('/onboarding/1'), 500);
+        }
+        return;
+      }
+
+      // Display field-specific validation errors or general error banner
+      const fieldErrors = {};
+      if (Array.isArray(err.errors) && err.errors.length > 0) {
+        err.errors.forEach((item) => {
+          if (item.field) fieldErrors[item.field] = item.message;
+        });
+      }
+      if (err.message) {
+        fieldErrors.general = err.message;
+      }
+      setErrors(fieldErrors);
     }
   };
 
@@ -207,6 +269,14 @@ export default function SignUpPage({ defaultMode }) {
             <div className="mb-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{successToast}</span>
+            </div>
+          )}
+
+          {/* General Error Banner */}
+          {errors.general && (
+            <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <span>{errors.general}</span>
             </div>
           )}
 
