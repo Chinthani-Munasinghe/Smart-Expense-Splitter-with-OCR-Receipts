@@ -357,7 +357,7 @@ export const dashboardMetrics = [
   {
     id: 'you_owe',
     label: 'YOU OWE',
-    amountFormatted: '-Rs. 2,850',
+    amountFormatted: '-LKR 2,850',
     colorClass: 'text-[#DC2626]',
     subtext: '2 outstanding payments',
     iconType: 'arrow-up-right'
@@ -365,7 +365,7 @@ export const dashboardMetrics = [
   {
     id: 'youre_owed',
     label: "YOU'RE OWED",
-    amountFormatted: '+Rs. 7,500',
+    amountFormatted: '+LKR 7,500',
     colorClass: 'text-[#0A854C]',
     subtext: '3 people owe you',
     iconType: 'arrow-down-left'
@@ -373,7 +373,7 @@ export const dashboardMetrics = [
   {
     id: 'net_balance',
     label: 'NET BALANCE',
-    amountFormatted: '+Rs. 4,650',
+    amountFormatted: '+LKR 4,650',
     colorClass: 'text-[#0A854C]',
     subtext: 'Across all your groups',
     iconType: 'none'
@@ -389,16 +389,16 @@ export const dashboardMetrics = [
 ];
 
 export const spendingOverviewData = {
-  totalAmountFormatted: 'Rs. 30,250',
+  totalAmountFormatted: 'LKR 30,250',
   periodLabel: 'Your allocated spending · October 2026',
   badgeLabel: 'This month',
   caption: 'Date range · LKR · includes your share, not the entire group spend',
   bars: [
-    { range: '1–5', label: 'Rs. 4,500', heightClass: 'h-[40%]', isPeak: false },
-    { range: '6–10', label: 'Rs. 7,500', heightClass: 'h-[68%]', isPeak: false },
-    { range: '11–15', label: 'Rs. 3,500', heightClass: 'h-[32%]', isPeak: false },
-    { range: '16–20', label: 'Rs. 9,000', heightClass: 'h-[92%]', isPeak: true },
-    { range: '21–25', label: 'Rs. 5,750', heightClass: 'h-[54%]', isPeak: false },
+    { range: '1–5', label: 'LKR 4,500', heightClass: 'h-[40%]', isPeak: false },
+    { range: '6–10', label: 'LKR 7,500', heightClass: 'h-[68%]', isPeak: false },
+    { range: '11–15', label: 'LKR 3,500', heightClass: 'h-[32%]', isPeak: false },
+    { range: '16–20', label: 'LKR 9,000', heightClass: 'h-[92%]', isPeak: true },
+    { range: '21–25', label: 'LKR 5,750', heightClass: 'h-[54%]', isPeak: false },
     { range: '26–31', label: '—', heightClass: 'h-[4%]', isPeak: false }
   ]
 };
@@ -408,23 +408,23 @@ export const dashboardGroups = [
     id: 'weekend-in-ella',
     name: 'Weekend in Ella',
     membersCount: 4,
-    totalFormatted: 'Rs. 125,450',
+    totalFormatted: 'LKR 125,450',
     image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&auto=format&fit=crop&q=80',
     alt: 'Weekend in Ella tea hills',
     badgeType: 'owed',
-    badgeText: 'Owed +Rs. 7,500',
+    badgeText: 'Owed +LKR 7,500',
     link: '/groups/weekend-in-ella'
   },
   {
     id: 'apartment-expenses',
     name: 'Apartment Expenses',
     membersCount: 3,
-    totalFormatted: 'Rs. 42,600',
+    totalFormatted: 'LKR 42,600',
     image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80',
     alt: 'Apartment interior living room',
     badgeType: 'owe',
-    badgeText: 'Owe -Rs. 1,850',
-    link: '/groups/weekend-in-ella'
+    badgeText: 'Owe -LKR 1,850',
+    link: '/groups/apartment-expenses'
   }
 ];
 
@@ -432,7 +432,7 @@ export const dashboardRecentActivity = [
   {
     id: 'act_1',
     initial: 'K',
-    title: 'Kayoothini settled Rs. 2,500',
+    title: 'Kayoothini settled LKR 2,500',
     timeSubtitle: 'Weekend in Ella · 12 minutes ago',
     type: 'paid',
     rightContent: '✓ Paid'
@@ -443,7 +443,7 @@ export const dashboardRecentActivity = [
     title: 'You added Ceylon Bites',
     timeSubtitle: 'Item split · 38 minutes ago',
     type: 'amount',
-    rightContent: 'Rs. 12,000'
+    rightContent: 'LKR 12,000'
   },
   {
     id: 'act_3',
@@ -461,7 +461,7 @@ export const dashboardOutstandingBalances = [
     initial: 'K',
     title: 'You → Kayoothini',
     subtitle: 'Weekend in Ella · Pay',
-    amountFormatted: 'Rs. 2,500',
+    amountFormatted: 'LKR 2,500',
     colorClass: 'text-[#DC2626]'
   },
   {
@@ -469,7 +469,7 @@ export const dashboardOutstandingBalances = [
     initial: 'A',
     title: 'Ashan → You',
     subtitle: 'Weekend in Ella · Receive',
-    amountFormatted: 'Rs. 1,250',
+    amountFormatted: 'LKR 1,250',
     colorClass: 'text-[#0A854C]'
   },
   {
@@ -477,7 +477,7 @@ export const dashboardOutstandingBalances = [
     initial: 'D',
     title: 'Dhanushan → You',
     subtitle: 'University Trip · Receive',
-    amountFormatted: 'Rs. 3,750',
+    amountFormatted: 'LKR 3,750',
     colorClass: 'text-[#0A854C]'
   }
 ];
@@ -487,19 +487,19 @@ export const dashboardRecentExpenses = [
     id: 'exp_1',
     title: 'Ceylon Bites',
     subtitle: 'Weekend in Ella · Chinthani paid · 08 Oct 2026',
-    amountFormatted: 'Rs. 12,000'
+    amountFormatted: 'LKR 12,000'
   },
   {
     id: 'exp_2',
     title: 'Highland Hotel',
     subtitle: 'Weekend in Ella · Chinthani paid · 07 Oct 2026',
-    amountFormatted: 'Rs. 24,500'
+    amountFormatted: 'LKR 24,500'
   },
   {
     id: 'exp_3',
     title: 'City Super',
     subtitle: 'Apartment Expenses · Rashika paid · 06 Oct 2026',
-    amountFormatted: 'Rs. 6,420'
+    amountFormatted: 'LKR 6,420'
   }
 ];
 
@@ -513,9 +513,9 @@ export const allGroupsList = [
     name: 'Weekend in Ella',
     membersCount: 4,
     activitySubtitle: 'Today · Kayoothini added dinner',
-    totalSpending: 'Rs. 125,450',
+    totalSpending: 'LKR 125,450',
     badgeType: 'owed',
-    badgeText: 'Owed +Rs. 7,500',
+    badgeText: 'Owed +LKR 7,500',
     memberAvatars: ['C', 'K', 'A', 'D'],
     image: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&auto=format&fit=crop&q=80',
     description: 'A weekend of tea trails, good food and shared memories.',
@@ -526,9 +526,9 @@ export const allGroupsList = [
     name: 'Apartment Expenses',
     membersCount: 3,
     activitySubtitle: 'Yesterday · City Super groceries',
-    totalSpending: 'Rs. 42,600',
+    totalSpending: 'LKR 42,600',
     badgeType: 'owe',
-    badgeText: 'Owe -Rs. 1,850',
+    badgeText: 'Owe -LKR 1,850',
     memberAvatars: ['C', 'R', 'A'],
     image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80',
     description: 'Rent, fiber wifi, utilities, and domestic supplies for 4B Colombo.',
@@ -539,7 +539,7 @@ export const allGroupsList = [
     name: 'Birthday Dinner',
     membersCount: 6,
     activitySubtitle: '07 Oct · All payments recorded',
-    totalSpending: 'Rs. 12,600',
+    totalSpending: 'LKR 12,600',
     badgeType: 'settled',
     badgeText: 'Settled',
     memberAvatars: ['C', 'K', 'A', 'D'],
@@ -552,9 +552,9 @@ export const allGroupsList = [
     name: 'University Trip',
     membersCount: 8,
     activitySubtitle: '06 Oct · Senith added transport',
-    totalSpending: 'Rs. 35,800',
+    totalSpending: 'LKR 35,800',
     badgeType: 'owe',
-    badgeText: 'Owe -Rs. 4,500',
+    badgeText: 'Owe -LKR 4,500',
     memberAvatars: ['C', 'K', 'S', 'D'],
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80',
     description: 'Annual faculty field visit and scenic hill trip.',
@@ -563,13 +563,13 @@ export const allGroupsList = [
 ];
 
 export const groupOverviewStats = {
-  totalSpent: 'Rs. 125,450',
+  totalSpent: 'LKR 125,450',
   totalSpentSub: 'All group expenses',
-  yourBalance: '+Rs. 7,500',
+  yourBalance: '+LKR 7,500',
   yourBalanceSub: 'Outstanding · net owed to you',
-  youPaid: 'Rs. 42,500',
+  youPaid: 'LKR 42,500',
   youPaidSub: 'Gross payments for the group',
-  youOweShare: 'Rs. 35,000',
+  youOweShare: 'LKR 35,000',
   youOweShareSub: 'Your allocated share, not debt'
 };
 
@@ -577,20 +577,20 @@ export const groupRecentExpensesList = [
   {
     id: 'gexp_1',
     title: 'Hotel · Chinthani paid',
-    description: 'Highland Hotel · You owe Rs. 6,125 allocated share',
-    amountFormatted: 'Rs. 24,500'
+    description: 'Highland Hotel · You owe LKR 6,125 allocated share',
+    amountFormatted: 'LKR 24,500'
   },
   {
     id: 'gexp_2',
     title: 'Dinner · Kayoothini paid',
-    description: 'Ceylon Bites · You owe Rs. 2,187.50 allocated share',
-    amountFormatted: 'Rs. 8,750'
+    description: 'Ceylon Bites · You owe LKR 2,187.50 allocated share',
+    amountFormatted: 'LKR 8,750'
   },
   {
     id: 'gexp_3',
     title: 'Taxi · Ashan paid',
-    description: 'Transport · You owe Rs. 712.50 allocated share',
-    amountFormatted: 'Rs. 2,850'
+    description: 'Transport · You owe LKR 712.50 allocated share',
+    amountFormatted: 'LKR 2,850'
   }
 ];
 
@@ -600,7 +600,7 @@ export const groupMembersData = [
     name: 'Chinthani',
     email: 'chinthani@example.com',
     role: 'Admin',
-    balanceFormatted: '+Rs. 7,500',
+    balanceFormatted: '+LKR 7,500',
     isPositive: true,
     initial: 'C'
   },
@@ -609,7 +609,7 @@ export const groupMembersData = [
     name: 'Kayoothini',
     email: 'kayoothini@example.com',
     role: 'Member',
-    balanceFormatted: '-Rs. 2,500',
+    balanceFormatted: '-LKR 2,500',
     isPositive: false,
     initial: 'K'
   },
@@ -618,7 +618,7 @@ export const groupMembersData = [
     name: 'Ashan',
     email: 'ashan@example.com',
     role: 'Member',
-    balanceFormatted: '+Rs. 1,250',
+    balanceFormatted: '+LKR 1,250',
     isPositive: true,
     initial: 'A'
   },
@@ -627,7 +627,7 @@ export const groupMembersData = [
     name: 'Daham',
     email: 'daham@example.com',
     role: 'Member',
-    balanceFormatted: '-Rs. 6,250',
+    balanceFormatted: '-LKR 6,250',
     isPositive: false,
     initial: 'D'
   }
