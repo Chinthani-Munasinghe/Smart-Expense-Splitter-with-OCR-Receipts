@@ -201,7 +201,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-rose-500 font-bold">✕</span>
-                  <span>Someone overpaid by Rs. 3,000</span>
+                  <span>Someone overpaid by LKR 3,000</span>
                 </div>
               </div>
 
@@ -270,21 +270,21 @@ export default function LandingPage() {
               <div className="space-y-2 text-xs divide-y divide-slate-100">
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Wood-fired Pizza</span>
-                  <span className="font-bold text-slate-900">Rs. 1,800</span>
+                  <span className="font-bold text-slate-900">LKR 1,800</span>
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Pasta</span>
-                  <span className="font-bold text-slate-900">Rs. 2,600</span>
+                  <span className="font-bold text-slate-900">LKR 2,600</span>
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Ginger Beer</span>
-                  <span className="font-bold text-slate-900">Rs. 1,200</span>
+                  <span className="font-bold text-slate-900">LKR 1,200</span>
                 </div>
               </div>
 
               {/* Purple Discrepancy Note Box */}
               <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900 text-xs leading-relaxed">
-                💡 <strong>Discrepancy detected and resolved:</strong> 1 item added (+Rs. 1,450), 1 false discount removed.
+                💡 <strong>Discrepancy detected and resolved:</strong> 1 item added (+LKR 1,450), 1 false discount removed.
               </div>
             </div>
 
@@ -307,7 +307,7 @@ export default function LandingPage() {
                   Who ordered what?
                 </span>
                 <span className="text-xs text-slate-500">
-                  Wood-fired Pizza · Rs. 1,800
+                  Wood-fired Pizza · LKR 1,800
                 </span>
               </div>
 
@@ -323,15 +323,15 @@ export default function LandingPage() {
               <div className="space-y-2 text-xs divide-y divide-slate-100 pt-2 border-t border-slate-100">
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-600">Chinthani’s share</span>
-                  <span className="font-bold text-slate-900">Rs. 4,050</span>
+                  <span className="font-bold text-slate-900">LKR 4,050</span>
                 </div>
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-600">Kayoothini’s share</span>
-                  <span className="font-bold text-slate-900">Rs. 3,750</span>
+                  <span className="font-bold text-slate-900">LKR 3,750</span>
                 </div>
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-600">Ashan’s share</span>
-                  <span className="font-bold text-slate-900">Rs. 4,200</span>
+                  <span className="font-bold text-slate-900">LKR 4,200</span>
                 </div>
               </div>
             </div>
@@ -408,15 +408,15 @@ export default function LandingPage() {
               <div className="space-y-2.5 text-xs divide-y divide-slate-100">
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Ashan → Chinthani</span>
-                  <span className="font-bold text-slate-900">Rs. 4,200</span>
+                  <span className="font-bold text-slate-900">LKR 4,200</span>
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Kayoothini → Chinthani</span>
-                  <span className="font-bold text-slate-900">Rs. 2,500</span>
+                  <span className="font-bold text-slate-900">LKR 2,500</span>
                 </div>
                 <div className="flex justify-between pt-2">
                   <span className="text-slate-600">Daham → Chinthani</span>
-                  <span className="font-bold text-slate-900">Rs. 800</span>
+                  <span className="font-bold text-slate-900">LKR 800</span>
                 </div>
               </div>
             </div>
@@ -442,7 +442,7 @@ export default function LandingPage() {
                 <Check className="w-4 h-4 stroke-[3]" />
               </div>
               <div className="text-2xl font-black text-slate-900">
-                Rs. 2,500
+                LKR 2,500
               </div>
               <span className="text-xs text-slate-500 block">
                 Direct settlement · Bank Transfer
@@ -517,7 +517,7 @@ export default function LandingPage() {
             {/* Right Card: Category Breakdown */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <span className="text-xs font-bold text-slate-900 block">
-                Weekend in Ella · Rs. 42,500
+                Weekend in Ella · LKR 42,500
               </span>
 
               {/* Progress bars */}

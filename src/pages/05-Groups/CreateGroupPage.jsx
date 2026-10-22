@@ -270,14 +270,14 @@ export default function CreateGroupPage() {
                     TOTAL SPENDING
                   </span>
                   <div className="text-lg font-black text-slate-900 mt-0.5">
-                    Rs. 125,450
+                    LKR 125,450
                   </div>
                 </div>
 
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F9F0] text-[#0A854C] text-[11px] font-bold">
                   <Check className="w-3 h-3 stroke-[2.5]" />
                   <ArrowDownLeft className="w-3 h-3 stroke-[2.2]" />
-                  <span>Owed +Rs. 7,500</span>
+                  <span>Owed +LKR 7,500</span>
                 </span>
               </div>
 

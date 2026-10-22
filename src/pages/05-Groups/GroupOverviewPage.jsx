@@ -40,7 +40,7 @@ export default function GroupOverviewPage() {
       name: namePart.charAt(0).toUpperCase() + namePart.slice(1),
       email: newMemberEmail.trim(),
       role: 'Member',
-      balanceFormatted: 'Rs. 0',
+      balanceFormatted: 'LKR 0',
       isPositive: true,
       initial: namePart.charAt(0).toUpperCase()
     };
@@ -103,7 +103,7 @@ export default function GroupOverviewPage() {
                 Group ledger snapshot
               </span>
               <p className="text-xs text-slate-600 mt-0.5">
-                These balances sum to Rs. 0. This member snapshot is distinct from the smart settlement example and your global totals.
+                These balances sum to LKR 0. This member snapshot is distinct from the smart settlement example and your global totals.
               </p>
             </div>
           </div>
@@ -292,7 +292,7 @@ export default function GroupOverviewPage() {
                 Allocation ≠ outstanding debt
               </span>
               <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                Rs. 42,500 paid - Rs. 35,000 allocated = +Rs. 7,500 group balance before any new recorded settlements. Your allocated share is not an amount to pay again.
+                LKR 42,500 paid - LKR 35,000 allocated = +LKR 7,500 group balance before any new recorded settlements. Your allocated share is not an amount to pay again.
               </p>
             </div>
           </div>

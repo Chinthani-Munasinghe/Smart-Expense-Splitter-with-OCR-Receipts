@@ -12,12 +12,12 @@ export const currentUser = {
 };
 
 export const allMembers = [
-  { id: 'usr_chinthani', name: 'Chinthani Munasinghe', shortName: 'Chinthani', isCurrentUser: true, phone: '+94 77 123 4567', bank: 'Commercial Bank (8001928374)' },
-  { id: 'usr_kayoothini', name: 'Kayoothini Sivanantham', shortName: 'Kayoothini', isCurrentUser: false, phone: '+94 71 987 6543', bank: 'Commercial Bank (8002441920)' },
-  { id: 'usr_ashan', name: 'Ashan Perera', shortName: 'Ashan', isCurrentUser: false, phone: '+94 76 555 4321', bank: 'Sampath Bank (1002391029)' },
-  { id: 'usr_daham', name: 'Daham Bandara', shortName: 'Daham', isCurrentUser: false, phone: '+94 70 888 1234', bank: 'Bank of Ceylon (7019283741)' },
-  { id: 'usr_senith', name: 'Senith Wickrama', shortName: 'Senith', isCurrentUser: false, phone: '+94 77 333 9988', bank: 'HNB (9018273645)' },
-  { id: 'usr_dhanushan', name: 'Dhanushan Raj', shortName: 'Dhanushan', isCurrentUser: false, phone: '+94 75 444 8822', bank: 'Commercial Bank (8003928172)' }
+  { id: 'usr_chinthani', name: 'Chinthani Munasinghe', shortName: 'Chinthani', isCurrentUser: true, phone: '+94 77 123 4567', bank: 'Commercial Bank (8001928374)', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80', initial: 'C' },
+  { id: 'usr_kayoothini', name: 'Kayoothini Sivanantham', shortName: 'Kayoothini', isCurrentUser: false, phone: '+94 71 987 6543', bank: 'Commercial Bank (8002441920)', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80', initial: 'K' },
+  { id: 'usr_ashan', name: 'Ashan Perera', shortName: 'Ashan', isCurrentUser: false, phone: '+94 76 555 4321', bank: 'Sampath Bank (1002391029)', avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80', initial: 'A' },
+  { id: 'usr_daham', name: 'Daham Bandara', shortName: 'Daham', isCurrentUser: false, phone: '+94 70 888 1234', bank: 'Bank of Ceylon (7019283741)', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80', initial: 'D' },
+  { id: 'usr_senith', name: 'Senith Wickrama', shortName: 'Senith', isCurrentUser: false, phone: '+94 77 333 9988', bank: 'HNB (9018273645)', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80', initial: 'S' },
+  { id: 'usr_dhanushan', name: 'Dhanushan Raj', shortName: 'Dhanushan', isCurrentUser: false, phone: '+94 75 444 8822', bank: 'Commercial Bank (8003928172)', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80', initial: 'D' }
 ];
 
 export const initialGroups = [

@@ -16,6 +16,7 @@ import {
   Check
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { formatLKR } from '../../utils/currency';
 
 export default function SplitSummaryPage() {
   const navigate = useNavigate();
@@ -23,8 +24,7 @@ export default function SplitSummaryPage() {
     activeGroup,
     calculatedSplit,
     correctedItems,
-    addExpense,
-    sampleReceiptData
+    addExpense
   } = useApp();
 
   const [payerId, setPayerId] = useState('usr_chinthani');
@@ -32,10 +32,33 @@ export default function SplitSummaryPage() {
   const [expenseCategory, setExpenseCategory] = useState('Food & Dining');
   const [isSaving, setIsSaving] = useState(false);
 
+  // Direct route safety check
+  if (!correctedItems || correctedItems.length === 0) {
+    return (
+      <div className="max-w-md mx-auto text-center py-16 px-4 space-y-4">
+        <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+          <Receipt className="w-8 h-8" />
+        </div>
+        <h2 className="text-xl font-bold text-slate-900">No Calculation Available</h2>
+        <p className="text-sm text-slate-500">
+          Please upload and verify a receipt before viewing the final split summary.
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate('/receipt/upload')}
+          className="btn-primary !py-2.5 !px-5 text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span>Upload Receipt</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+    );
+  }
+
   const handleSaveExpense = () => {
     setIsSaving(true);
     setTimeout(() => {
-      const payerMember = calculatedSplit.memberTotals.find(m => m.member.id === payerId)?.member || {
+      const payerMember = calculatedSplit?.memberTotals?.find(m => m.member.id === payerId)?.member || {
         name: 'Chinthani',
         id: 'usr_chinthani'
       };
@@ -43,13 +66,13 @@ export default function SplitSummaryPage() {
       const newExpenseId = addExpense({
         title: expenseTitle,
         category: expenseCategory,
-        amount: calculatedSplit.grandTotal,
+        amount: calculatedSplit?.grandTotal || 0,
         paidBy: payerMember.id,
         paidByName: payerMember.name,
-        groupId: activeGroup.id,
+        groupId: activeGroup?.id || 'weekend-in-ella',
         receiptNumber: 'INV-2026-9812',
         ocrVerified: true,
-        breakdown: calculatedSplit.memberTotals.map(item => ({
+        breakdown: (calculatedSplit?.memberTotals || []).map(item => ({
           memberId: item.member.id,
           name: item.member.name,
           amount: item.total,
@@ -62,13 +85,19 @@ export default function SplitSummaryPage() {
     }, 600);
   };
 
+  const grandTotal = calculatedSplit?.grandTotal || 0;
+  const itemsSubtotal = calculatedSplit?.itemsSubtotal || 0;
+  const taxAmount = calculatedSplit?.taxAmount || 0;
+  const memberTotals = calculatedSplit?.memberTotals || [];
+
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Top Header */}
       <div>
         <button
+          type="button"
           onClick={() => navigate('/receipt/item-assignment')}
-          className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-2 transition-colors"
+          className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-2 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Item Assignment
         </button>
@@ -76,7 +105,7 @@ export default function SplitSummaryPage() {
           <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
             Step 5 of 5 · Final Split
           </span>
-          <span className="text-xs text-slate-500">Group: {activeGroup.name}</span>
+          <span className="text-xs text-slate-500">Group: {activeGroup?.name || 'Weekend in Ella'}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
           Final Split Summary
@@ -102,7 +131,7 @@ export default function SplitSummaryPage() {
           <div className="text-right">
             <span className="text-xs font-semibold text-slate-600 block">Total Expense</span>
             <span className="text-2xl sm:text-3xl font-extrabold text-indigo-600 tracking-tight">
-              LKR {calculatedSplit.grandTotal.toLocaleString()}
+              {formatLKR(grandTotal)}
             </span>
           </div>
         </div>
@@ -114,22 +143,29 @@ export default function SplitSummaryPage() {
               Who paid this bill?
             </label>
             <div className="grid grid-cols-2 gap-2">
-              {calculatedSplit.memberTotals.map(({ member }) => (
+              {memberTotals.map(({ member }) => (
                 <button
                   key={member.id}
                   type="button"
                   onClick={() => setPayerId(member.id)}
-                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all ${
+                  className={`p-2.5 rounded-xl border flex items-center gap-2 text-left transition-all cursor-pointer ${
                     payerId === member.id
                       ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
-                  <img
-                    src={member.avatar}
-                    alt={member.name}
-                    className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200"
-                  />
+                  {member.avatar ? (
+                    <img
+                      src={member.avatar}
+                      alt={member.name}
+                      className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200"
+                      onError={(e) => { e.target.style.display = 'none'; }}
+                    />
+                  ) : (
+                    <span className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">
+                      {member.initial || member.name.charAt(0)}
+                    </span>
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold text-slate-900 truncate">{member.name}</div>
                     <div className="text-[11px] text-slate-600">
@@ -152,19 +188,19 @@ export default function SplitSummaryPage() {
               <div className="flex justify-between text-slate-600">
                 <span>Items Subtotal ({correctedItems.length} items)</span>
                 <span className="font-semibold text-slate-800">
-                  LKR {calculatedSplit.itemsSubtotal.toLocaleString()}
+                  {formatLKR(itemsSubtotal)}
                 </span>
               </div>
               <div className="flex justify-between text-slate-600">
-                <span>10% Service Charge & VAT (split equally)</span>
+                <span>Service Charge & VAT (split equally)</span>
                 <span className="font-semibold text-slate-800">
-                  LKR {calculatedSplit.taxAmount.toLocaleString()}
+                  {formatLKR(taxAmount)}
                 </span>
               </div>
               <div className="pt-2 border-t border-slate-200 flex justify-between font-bold text-slate-900 text-sm">
                 <span>Grand Total</span>
                 <span className="text-indigo-600">
-                  LKR {calculatedSplit.grandTotal.toLocaleString()}
+                  {formatLKR(grandTotal)}
                 </span>
               </div>
             </div>
@@ -178,10 +214,10 @@ export default function SplitSummaryPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {calculatedSplit.memberTotals.map(({ member, itemShare, taxShare, total, items }) => {
+            {memberTotals.map(({ member, itemShare, taxShare, total, items }) => {
               const isPayer = member.id === payerId;
               const netAmount = isPayer
-                ? calculatedSplit.grandTotal - total
+                ? grandTotal - total
                 : -total;
 
               return (
@@ -195,11 +231,18 @@ export default function SplitSummaryPage() {
                 >
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={member.avatar}
-                        alt={member.name}
-                        className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100"
-                      />
+                      {member.avatar ? (
+                        <img
+                          src={member.avatar}
+                          alt={member.name}
+                          className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100"
+                          onError={(e) => { e.target.style.display = 'none'; }}
+                        />
+                      ) : (
+                        <span className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+                          {member.initial || member.name.charAt(0)}
+                        </span>
+                      )}
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="text-sm font-bold text-slate-900">{member.name}</h4>
@@ -217,7 +260,7 @@ export default function SplitSummaryPage() {
 
                     <div className="text-right">
                       <div className="text-base font-extrabold text-slate-900">
-                        LKR {total.toLocaleString()}
+                        {formatLKR(total)}
                       </div>
                       <div
                         className={`text-[11px] font-bold ${
@@ -229,9 +272,9 @@ export default function SplitSummaryPage() {
                         }`}
                       >
                         {netAmount > 0
-                          ? `Gets back +LKR ${netAmount.toLocaleString()}`
+                          ? `Gets back +${formatLKR(netAmount)}`
                           : netAmount < 0
-                          ? `Owes LKR ${Math.abs(netAmount).toLocaleString()}`
+                          ? `Owes ${formatLKR(Math.abs(netAmount))}`
                           : 'Settled'}
                       </div>
                     </div>
@@ -242,18 +285,18 @@ export default function SplitSummaryPage() {
                     <div className="flex justify-between">
                       <span>Item Shares:</span>
                       <span className="font-semibold text-slate-700">
-                        LKR {itemShare.toLocaleString()}
+                        {formatLKR(itemShare)}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span>Service Charge Share:</span>
                       <span className="font-semibold text-slate-700">
-                        LKR {taxShare.toLocaleString()}
+                        {formatLKR(taxShare)}
                       </span>
                     </div>
                     {items.length > 0 && (
                       <div className="pt-1.5 border-t border-slate-200/60 text-[11px] text-slate-600">
-                        Items: {items.map(i => `${i.name} (LKR ${i.share})`).join(', ')}
+                        Items: {items.map(i => `${i.name} (${formatLKR(i.share)})`).join(', ')}
                       </div>
                     )}
                   </div>
@@ -269,7 +312,7 @@ export default function SplitSummaryPage() {
         <button
           type="button"
           onClick={() => navigate('/receipt/item-assignment')}
-          className="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 transition-colors text-center"
+          className="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 transition-colors text-center cursor-pointer"
         >
           Back to Item Assignment
         </button>
@@ -278,7 +321,7 @@ export default function SplitSummaryPage() {
           type="button"
           onClick={handleSaveExpense}
           disabled={isSaving}
-          className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+          className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center cursor-pointer"
         >
           {isSaving ? (
             <>
