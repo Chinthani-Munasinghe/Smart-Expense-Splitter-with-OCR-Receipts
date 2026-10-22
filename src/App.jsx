@@ -5,6 +5,7 @@ import AppLayout from './components/layout/AppLayout';
 import BackToTop from './components/layout/BackToTop';
 import NotificationsPage from './pages/11-Notifications/NotificationsPage';
 import HelpSupportPage from './pages/12-HelpSupport/HelpSupportPage';
+import AboutPage from './pages/13-About/AboutPage';
 
 // Screen 01 - Landing
 import LandingPage from './pages/01-Landing/LandingPage';
@@ -119,6 +120,7 @@ export default function App() {
         <Route path="/notifications" element={<NotificationsPage />} />
 
         <Route path="/help" element={<HelpSupportPage />} />
+        <Route path="/about" element={<AboutPage />} />
         
         </Route>
 
