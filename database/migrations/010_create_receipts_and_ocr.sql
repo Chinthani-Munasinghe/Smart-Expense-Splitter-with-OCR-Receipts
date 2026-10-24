@@ -76,11 +76,12 @@ CREATE TABLE IF NOT EXISTS ocr_items (
     ocr_result_id UUID NOT NULL REFERENCES ocr_results(id) ON DELETE CASCADE,
     item_name VARCHAR(255) NOT NULL CHECK (char_length(TRIM(item_name)) >= 1),
     quantity NUMERIC(10,3) NOT NULL DEFAULT 1.000 CHECK (quantity > 0),
-    unit_price NUMERIC(12,2) NOT NULL CHECK (unit_price >= 0),
-    total_price NUMERIC(12,2) NOT NULL CHECK (total_price >= 0),
+    unit_price NUMERIC(12,2) NOT NULL,
+    total_price NUMERIC(12,2) NOT NULL,
     confidence_score NUMERIC(5,2) CHECK (confidence_score IS NULL OR (confidence_score >= 0 AND confidence_score <= 100)),
     raw_text TEXT,
     is_false_discount BOOLEAN NOT NULL DEFAULT false,
     bounding_box JSONB,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_ocr_items_price CHECK (total_price >= 0 OR is_false_discount = true)
 );

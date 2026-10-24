@@ -46,14 +46,16 @@ SELECT
     e.payment_method,
     e.status,
     e.receipt_id,
-    (SELECT COUNT(*) FROM expense_items ei WHERE ei.expense_id = e.id) AS items_count,
-    (SELECT COUNT(*) FROM expense_shares es WHERE es.expense_id = e.id) AS participants_count,
+    COALESCE(items.cnt, 0) AS items_count,
+    COALESCE(shares.cnt, 0) AS participants_count,
     e.created_at,
     e.updated_at
 FROM expenses e
 JOIN groups g ON e.group_id = g.id
 JOIN users u ON e.paid_by = u.id
-LEFT JOIN categories c ON e.category_id = c.id;
+LEFT JOIN categories c ON e.category_id = c.id
+LEFT JOIN (SELECT expense_id, COUNT(*) AS cnt FROM expense_items GROUP BY expense_id) items ON items.expense_id = e.id
+LEFT JOIN (SELECT expense_id, COUNT(*) AS cnt FROM expense_shares GROUP BY expense_id) shares ON shares.expense_id = e.id;
 
 -- 3. VIEW: v_user_group_balances
 -- Dynamic authoritative balance calculation:
@@ -133,11 +135,23 @@ SELECT
     g.id AS group_id,
     g.name AS group_name,
     g.currency,
-    COALESCE((SELECT SUM(total_amount) FROM expenses WHERE group_id = g.id AND status = 'ACTIVE'), 0.00) AS total_spending,
-    (SELECT COUNT(*) FROM group_members WHERE group_id = g.id AND status = 'ACTIVE') AS active_members_count,
-    (SELECT COUNT(*) FROM expenses WHERE group_id = g.id AND status = 'ACTIVE') AS active_expenses_count,
-    (SELECT COUNT(*) FROM settlements WHERE group_id = g.id AND status IN ('SUGGESTED', 'PENDING')) AS pending_settlements_count
-FROM groups g;
+    COALESCE(exp.total, 0.00) AS total_spending,
+    COALESCE(mem.cnt, 0) AS active_members_count,
+    COALESCE(exp.cnt, 0) AS active_expenses_count,
+    COALESCE(stl.cnt, 0) AS pending_settlements_count
+FROM groups g
+LEFT JOIN (
+    SELECT group_id, SUM(total_amount) AS total, COUNT(*) AS cnt
+    FROM expenses WHERE status = 'ACTIVE' GROUP BY group_id
+) exp ON exp.group_id = g.id
+LEFT JOIN (
+    SELECT group_id, COUNT(*) AS cnt
+    FROM group_members WHERE status = 'ACTIVE' GROUP BY group_id
+) mem ON mem.group_id = g.id
+LEFT JOIN (
+    SELECT group_id, COUNT(*) AS cnt
+    FROM settlements WHERE status IN ('SUGGESTED', 'PENDING') GROUP BY group_id
+) stl ON stl.group_id = g.id;
 
 -- 5. VIEW: v_pending_settlements
 -- List of pending or suggested settlements with human-readable user names

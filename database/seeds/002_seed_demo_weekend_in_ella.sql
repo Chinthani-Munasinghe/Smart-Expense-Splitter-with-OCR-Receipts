@@ -26,7 +26,7 @@ INSERT INTO user_preferences (user_id, default_currency, language, timezone, the
 ('a0000001-0000-0000-0000-000000000005', 'LKR', 'en', 'Asia/Colombo', 'light'),
 ('a0000001-0000-0000-0000-000000000006', 'LKR', 'en', 'Asia/Colombo', 'system'),
 ('a0000001-0000-0000-0000-000000000007', 'LKR', 'en', 'Asia/Colombo', 'light')
-ON CONFLICT (user_id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- 3. SEED GROUPS
 INSERT INTO groups (id, name, slug, description, created_by, currency, category, image_url, status) VALUES
@@ -38,7 +38,7 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO group_members (group_id, user_id, role, status) VALUES
 -- Weekend in Ella: Chinthani (Owner), Kayoothini, Ashan, Daham
 ('b0000001-0000-0000-0000-000000000001', 'a0000001-0000-0000-0000-000000000001', 'OWNER', 'ACTIVE'),
-('b0000001-0000-0000-0000-000000000002', 'a0000001-0000-0000-0000-000000000002', 'MEMBER', 'ACTIVE'),
+('b0000001-0000-0000-0000-000000000001', 'a0000001-0000-0000-0000-000000000002', 'MEMBER', 'ACTIVE'),
 ('b0000001-0000-0000-0000-000000000001', 'a0000001-0000-0000-0000-000000000003', 'MEMBER', 'ACTIVE'),
 ('b0000001-0000-0000-0000-000000000001', 'a0000001-0000-0000-0000-000000000004', 'MEMBER', 'ACTIVE'),
 -- Apartment 4B Colombo: Chinthani, Kayoothini, Senith, Rashika

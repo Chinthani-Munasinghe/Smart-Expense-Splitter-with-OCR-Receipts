@@ -58,7 +58,7 @@ EXECUTE FUNCTION trigger_set_timestamp();
 -- 2. USER PREFERENCES TABLE
 CREATE TABLE IF NOT EXISTS user_preferences (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE UNIQUE,
     default_currency VARCHAR(3) NOT NULL DEFAULT 'LKR',
     language VARCHAR(10) NOT NULL DEFAULT 'en',
     timezone VARCHAR(50) NOT NULL DEFAULT 'Asia/Colombo',
@@ -68,6 +68,8 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_user_preferences_user_id UNIQUE (user_id)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_idx_user_preferences_user_id ON user_preferences(user_id);
 
 -- Timestamp update trigger for user preferences
 DROP TRIGGER IF EXISTS trg_user_preferences_updated_at ON user_preferences;
