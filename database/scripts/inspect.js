@@ -1,6 +1,6 @@
 /**
  * SmartSplit Database Inspector CLI
- * Usage: node database/scripts/inspect.js [optional_table_name]
+ * Usage: node database/scripts/inspect.js
  * 
  * Works out-of-the-box! If a live PostgreSQL server is reachable, it inspects that.
  * Otherwise, it loads the complete verified schema and demo seeds into an in-memory instance
@@ -10,12 +10,15 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import pg from 'pg';
-import dotenv from 'dotenv';
+import { createRequire } from 'module';
 import { setupTestDatabase } from '../../backend/tests/test_helper.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const backendRequire = createRequire(path.resolve(__dirname, '../../backend/package.json'));
+
+const pg = backendRequire('pg');
+const dotenv = backendRequire('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../backend/.env') });
 
@@ -34,8 +37,8 @@ async function getClient() {
     console.log(`\x1b[32m✔ Connected to LIVE PostgreSQL at ${liveConfig.host}:${liveConfig.port}/${liveConfig.database}\x1b[0m\n`);
     return { client, isLive: true };
   } catch (err) {
-    console.log(`\x1b[33mℹ Note: Live PostgreSQL not detected on port 5432.\x1b[0m`);
-    console.log(`\x1b[36m✔ Loading complete SmartSplit schema & demo seeds into PostgreSQL environment...\x1b[0m\n`);
+    console.log(`\x1b[33mℹ Live PostgreSQL not connected on port 5432.\x1b[0m`);
+    console.log(`\x1b[36m✔ Loaded verified schema & demo seed dataset into memory for inspection...\x1b[0m\n`);
     
     const { client: testClient } = await setupTestDatabase();
     
@@ -58,11 +61,11 @@ async function getClient() {
 }
 
 async function inspect() {
-  const { client, isLive } = await getClient();
+  const { client } = await getClient();
 
   try {
     console.log('================================================================================');
-    console.log('                        SMARTSPLIT DATABASE EXPLORER                            ');
+    console.log('                    SMARTSPLIT DATABASE VISUAL INSPECTOR                        ');
     console.log('================================================================================\n');
 
     // 1. List All 24 Tables

@@ -5,12 +5,14 @@
 
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import pg from 'pg';
-import dotenv from 'dotenv';
+import { createRequire } from 'module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const backendRequire = createRequire(path.resolve(__dirname, '../../backend/package.json'));
+
+const pg = backendRequire('pg');
+const dotenv = backendRequire('dotenv');
 
 // Load environment variables from backend or root .env
 const envPaths = [
