@@ -3,8 +3,8 @@ import { dashboardRecentExpenses } from '../../data/mockData';
 
 export default function RecentExpenses() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-      <span className="text-sm font-bold text-slate-900 block">
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+      <span className="text-xs sm:text-sm font-bold text-slate-900 block">
         Recent Expenses
       </span>
 
@@ -12,7 +12,7 @@ export default function RecentExpenses() {
         {dashboardRecentExpenses.map((expense) => (
           <div
             key={expense.id}
-            className="py-3.5 flex items-center justify-between gap-4 transition-colors"
+            className="py-2.5 sm:py-3 flex items-center justify-between gap-3 transition-colors"
           >
             <div>
               <div className="text-xs sm:text-sm font-bold text-slate-900">

@@ -4,12 +4,12 @@ import { dashboardOutstandingBalances } from '../../data/mockData';
 
 export default function OutstandingBalances() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-      <span className="text-sm font-bold text-slate-900 block">
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+      <span className="text-xs sm:text-sm font-bold text-slate-900 block">
         Outstanding Balances
       </span>
 
-      <div className="space-y-3.5">
+      <div className="space-y-2.5">
         {dashboardOutstandingBalances.map((balance) => (
           <div
             key={balance.id}
