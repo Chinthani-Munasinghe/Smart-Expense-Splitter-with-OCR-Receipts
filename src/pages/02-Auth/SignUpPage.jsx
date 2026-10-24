@@ -154,9 +154,9 @@ export default function SignUpPage({ defaultMode }) {
       <AuthLeftHero />
 
       {/* RIGHT COLUMN: Interactive Form Column */}
-      <div className="w-full lg:w-1/2 min-h-screen flex flex-col justify-between p-6 sm:p-10 md:p-14 lg:p-12 xl:p-16 bg-white overflow-y-auto">
+      <div className="w-full lg:w-1/2 min-h-screen flex flex-col justify-between p-5 sm:p-7 md:p-8 lg:p-10 bg-white overflow-y-auto">
         {/* Mobile-Only Header Brand Bar */}
-        <div className="lg:hidden flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+        <div className="lg:hidden flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
           <Link to="/" className="inline-flex items-center gap-2 group">
             <div className="w-8 h-8 rounded-lg bg-[#281c74] flex items-center justify-center text-white shadow-xs">
               <svg
@@ -189,13 +189,13 @@ export default function SignUpPage({ defaultMode }) {
         </div>
 
         {/* Center Form Container */}
-        <div className="my-auto max-w-[430px] w-full mx-auto py-4">
+        <div className="my-auto max-w-[430px] w-full mx-auto py-2 sm:py-3">
           {/* Header Typography */}
-          <div className="mb-8">
-            <h2 className="text-3xl sm:text-[34px] font-extrabold text-slate-900 tracking-tight leading-tight">
+          <div className="mb-5 sm:mb-6">
+            <h2 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
               {mode === 'login' ? 'Welcome back' : 'Create your account'}
             </h2>
-            <p className="mt-2 text-sm text-slate-500 font-normal">
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500 font-normal">
               {mode === 'login'
                 ? 'Your groups, receipts and balances—all in one place.'
                 : 'A little setup. A lot less mental math.'}
@@ -204,14 +204,14 @@ export default function SignUpPage({ defaultMode }) {
 
           {/* Toast / Notification */}
           {successToast && (
-            <div className="mb-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{successToast}</span>
             </div>
           )}
 
           {/* Authentication Form */}
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5" noValidate>
             {/* FULL NAME (Sign Up only) */}
             {mode === 'signup' && (
               <div>
@@ -438,11 +438,11 @@ export default function SignUpPage({ defaultMode }) {
             </div>
 
             {/* PRIMARY SUBMIT BUTTON */}
-            <div className="pt-2">
+            <div className="pt-1.5">
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+                className="w-full py-2.5 sm:py-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
               >
                 {isLoading ? (
                   <>
@@ -456,7 +456,7 @@ export default function SignUpPage({ defaultMode }) {
             </div>
 
             {/* DIVIDER: "or" */}
-            <div className="relative py-2 flex items-center justify-center">
+            <div className="relative py-1.5 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-slate-200"></div>
               </div>
@@ -469,7 +469,7 @@ export default function SignUpPage({ defaultMode }) {
             <GoogleButton onClick={handleGoogleAuth} />
 
             {/* SWITCH NAVIGATION LINK */}
-            <div className="text-center pt-3 text-xs sm:text-sm text-slate-600">
+            <div className="text-center pt-2 sm:pt-2.5 text-xs sm:text-sm text-slate-600">
               {mode === 'login' ? (
                 <>
                   Don't have an account?{' '}
@@ -498,7 +498,7 @@ export default function SignUpPage({ defaultMode }) {
         </div>
 
         {/* Bottom Security / Privacy Guarantee */}
-        <div className="pt-6 pb-2 text-center flex items-center justify-center gap-2 text-xs text-slate-400 select-none">
+        <div className="pt-4 pb-1 text-center flex items-center justify-center gap-2 text-xs text-slate-400 select-none">
           <Shield className="w-4 h-4 text-slate-400 shrink-0" />
           <span>Secure account access. Your receipts stay private.</span>
         </div>

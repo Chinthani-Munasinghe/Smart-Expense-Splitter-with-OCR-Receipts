@@ -38,7 +38,7 @@ export default function LandingPage() {
       {/* ========================================================
           HERO SECTION (Eye-Catching, Animated & Fully Interactive)
           ======================================================== */}
-      <section className="relative pt-12 pb-16 md:pt-20 md:pb-28 overflow-hidden border-b border-slate-100 bg-dot-pattern">
+      <section className="relative pt-8 pb-12 md:pt-14 md:pb-20 overflow-hidden border-b border-slate-100 bg-dot-pattern">
         {/* Soft background ambient gradient glows */}
         <div className="glow-orb glow-orb-indigo w-96 h-96 -top-20 left-10 opacity-40 animate-pulse-glow" />
         <div className="glow-orb glow-orb-purple w-80 h-80 top-40 right-10 opacity-30 animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
@@ -125,7 +125,7 @@ export default function LandingPage() {
       {/* ========================================================
           HORIZONTAL USE-CASE TICKER BAR
           ======================================================== */}
-      <div className="border-b border-slate-100 bg-white py-4 overflow-x-auto select-none">
+      <div className="border-b border-slate-100 bg-white py-3.5 overflow-x-auto select-none">
         <div className="max-w-5xl mx-auto px-4 flex items-center justify-between gap-6 text-xs font-semibold text-slate-500 whitespace-nowrap min-w-max md:min-w-0">
           <span className="flex items-center gap-1.5">
             <Compass className="w-4 h-4 text-indigo-600" /> Group Trips
@@ -158,9 +158,9 @@ export default function LandingPage() {
           SECTION 1 — THE PROBLEM
           "Great company. Awkward calculations."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE]">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-[#FAFAFE]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
@@ -186,11 +186,11 @@ export default function LandingPage() {
             </div>
 
             {/* Right Card: The Old Way */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3.5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
                 THE OLD WAY
               </span>
-              <div className="space-y-2.5 text-xs text-slate-600">
+              <div className="space-y-2 text-xs text-slate-600">
                 <div className="flex items-center gap-2">
                   <span className="text-rose-500 font-bold">✕</span>
                   <span>17 messages in WhatsApp</span>
@@ -206,7 +206,7 @@ export default function LandingPage() {
               </div>
 
               {/* Purple Quote Box */}
-              <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900 text-xs font-medium italic">
+              <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900 text-xs font-medium italic">
                 “Can someone just tell me how much I actually owe?”
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function LandingPage() {
           SECTION 2 — HOW IT WORKS
           "Three steps. Zero guesswork." (Interactive & Animated)
           ======================================================== */}
-      <section id="how-it-works" className="py-16 md:py-24 border-b border-slate-100 bg-white scroll-mt-20">
+      <section id="how-it-works" className="py-10 md:py-16 border-b border-slate-100 bg-white scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <HowItWorksInteractive />
         </div>
@@ -229,9 +229,9 @@ export default function LandingPage() {
           SECTION 3 — RECEIPT SCANNER
           "Your receipt, without the retyping."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE]">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-[#FAFAFE]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
@@ -257,7 +257,7 @@ export default function LandingPage() {
             </div>
 
             {/* Right Card: Ceylon Bites Receipt Preview */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3.5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-900">
                   Ceylon Bites · Passara Road, Ella
@@ -267,23 +267,23 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <div className="space-y-2 text-xs divide-y divide-slate-100">
-                <div className="flex justify-between pt-2">
+              <div className="space-y-1.5 text-xs divide-y divide-slate-100">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Wood-fired Pizza</span>
                   <span className="font-bold text-slate-900">LKR 1,800</span>
                 </div>
-                <div className="flex justify-between pt-2">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Pasta</span>
                   <span className="font-bold text-slate-900">LKR 2,600</span>
                 </div>
-                <div className="flex justify-between pt-2">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Ginger Beer</span>
                   <span className="font-bold text-slate-900">LKR 1,200</span>
                 </div>
               </div>
 
               {/* Purple Discrepancy Note Box */}
-              <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900 text-xs leading-relaxed">
+              <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-indigo-900 text-xs leading-relaxed">
                 💡 <strong>Discrepancy detected and resolved:</strong> 1 item added (+LKR 1,450), 1 false discount removed.
               </div>
             </div>
@@ -296,12 +296,12 @@ export default function LandingPage() {
           SECTION 4 — ITEMIZED SPLITTING
           "Share the pizza. Not someone else’s coffee."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-white">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Card: Who ordered what? */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 w-full order-2 lg:order-1">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3.5 max-w-md mx-auto lg:mx-0 w-full order-2 lg:order-1">
               <div>
                 <span className="text-xs font-bold text-slate-900 block">
                   Who ordered what?
@@ -320,7 +320,7 @@ export default function LandingPage() {
               </div>
 
               {/* Member breakdown */}
-              <div className="space-y-2 text-xs divide-y divide-slate-100 pt-2 border-t border-slate-100">
+              <div className="space-y-1.5 text-xs divide-y divide-slate-100 pt-1.5 border-t border-slate-100">
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-600">Chinthani’s share</span>
                   <span className="font-bold text-slate-900">LKR 4,050</span>
@@ -367,9 +367,9 @@ export default function LandingPage() {
           SECTION 5 — SMART SETTLEMENT
           "Less back-and-forth. The same fair outcome."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE]">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-[#FAFAFE]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
@@ -395,7 +395,7 @@ export default function LandingPage() {
             </div>
 
             {/* Right Card: Smart Settlement Plan */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3.5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-900">
                   Smart settlement plan
@@ -405,16 +405,16 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <div className="space-y-2.5 text-xs divide-y divide-slate-100">
-                <div className="flex justify-between pt-2">
+              <div className="space-y-2 text-xs divide-y divide-slate-100">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Ashan → Chinthani</span>
                   <span className="font-bold text-slate-900">LKR 4,200</span>
                 </div>
-                <div className="flex justify-between pt-2">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Kayoothini → Chinthani</span>
                   <span className="font-bold text-slate-900">LKR 2,500</span>
                 </div>
-                <div className="flex justify-between pt-2">
+                <div className="flex justify-between pt-1.5">
                   <span className="text-slate-600">Daham → Chinthani</span>
                   <span className="font-bold text-slate-900">LKR 800</span>
                 </div>
@@ -429,12 +429,12 @@ export default function LandingPage() {
           SECTION 6 — SETTLE UP
           "Pay your way. Keep everyone in sync."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-white">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Card: Reconciled voucher */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-3 max-w-md mx-auto lg:mx-0 w-full order-2 lg:order-1 text-center sm:text-left">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-2.5 max-w-md mx-auto lg:mx-0 w-full order-2 lg:order-1 text-center sm:text-left">
               <span className="text-xs font-semibold text-slate-500 block">
                 All debts reconciled
               </span>
@@ -452,7 +452,7 @@ export default function LandingPage() {
                   ✓ Confirmed
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400 pt-1">
+              <div className="text-[11px] text-slate-400 pt-0.5">
                 Recorded in Ella Weekend group history
               </div>
             </div>
@@ -488,9 +488,9 @@ export default function LandingPage() {
           SECTION 7 — VISIBILITY / ANALYTICS
           "See the bigger picture."
           ======================================================== */}
-      <section className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE]">
+      <section className="py-10 md:py-16 border-b border-slate-100 bg-[#FAFAFE]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
@@ -515,13 +515,13 @@ export default function LandingPage() {
             </div>
 
             {/* Right Card: Category Breakdown */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3.5 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <span className="text-xs font-bold text-slate-900 block">
                 Weekend in Ella · LKR 42,500
               </span>
 
               {/* Progress bars */}
-              <div className="space-y-3 text-xs">
+              <div className="space-y-2.5 text-xs">
                 <div>
                   <div className="flex justify-between text-slate-600 mb-1">
                     <span>Accommodation · 45%</span>
@@ -559,10 +559,10 @@ export default function LandingPage() {
           SECTION 8 — REAL SCENARIOS
           "For the people you do life with."
           ======================================================== */}
-      <section id="scenarios" className="py-16 md:py-24 border-b border-slate-100 bg-white scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section id="scenarios" className="py-10 md:py-16 border-b border-slate-100 bg-white scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
           
-          <div className="text-left space-y-2">
+          <div className="text-left space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
               REAL SCENARIOS
             </span>
@@ -571,49 +571,49 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {/* Card 1: Weekend in Ella */}
-            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-md transition-shadow">
-              <div className="h-44 overflow-hidden bg-slate-100">
+            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="h-36 sm:h-40 overflow-hidden bg-slate-100">
                 <img
                   src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?w=800&auto=format&fit=crop&q=80"
                   alt="Weekend in Ella"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-4 space-y-1">
-                <h3 className="text-sm font-bold text-slate-900">Weekend in Ella</h3>
-                <p className="text-xs text-slate-500">4 friends · 3 days</p>
+              <div className="p-3.5 space-y-0.5">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Weekend in Ella</h3>
+                <p className="text-[11px] text-slate-500">4 friends · 3 days</p>
               </div>
             </div>
 
             {/* Card 2: Apartment Expenses */}
-            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-md transition-shadow">
-              <div className="h-44 overflow-hidden bg-slate-100">
+            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="h-36 sm:h-40 overflow-hidden bg-slate-100">
                 <img
                   src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop&q=80"
                   alt="Apartment Expenses"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-4 space-y-1">
-                <h3 className="text-sm font-bold text-slate-900">Apartment Expenses</h3>
-                <p className="text-xs text-slate-500">3 roommates · Ongoing</p>
+              <div className="p-3.5 space-y-0.5">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Apartment Expenses</h3>
+                <p className="text-[11px] text-slate-500">3 roommates · Ongoing</p>
               </div>
             </div>
 
             {/* Card 3: Birthday Dinner */}
-            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-md transition-shadow">
-              <div className="h-44 overflow-hidden bg-slate-100">
+            <div className="rounded-2xl border border-slate-200/80 overflow-hidden bg-white shadow-2xs hover:shadow-xs transition-shadow">
+              <div className="h-36 sm:h-40 overflow-hidden bg-slate-100">
                 <img
                   src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80"
                   alt="Birthday Dinner"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-4 space-y-1">
-                <h3 className="text-sm font-bold text-slate-900">Birthday Dinner</h3>
-                <p className="text-xs text-slate-500">6 friends · 1 night</p>
+              <div className="p-3.5 space-y-0.5">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">Birthday Dinner</h3>
+                <p className="text-[11px] text-slate-500">6 friends · 1 night</p>
               </div>
             </div>
           </div>
@@ -625,10 +625,10 @@ export default function LandingPage() {
           SECTION 9 — PRIVACY FIRST & SECURITY
           "Shared with your group. Not the world."
           ======================================================== */}
-      <section id="security" className="py-16 md:py-24 border-b border-slate-100 bg-[#FAFAFE] scroll-mt-20 relative">
+      <section id="security" className="py-10 md:py-16 border-b border-slate-100 bg-[#FAFAFE] scroll-mt-20 relative">
         <span id="privacy" className="absolute -top-20" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             {/* Left Text */}
             <div className="space-y-4">
@@ -654,12 +654,12 @@ export default function LandingPage() {
             </div>
 
             {/* Right Card: Privacy & Security */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs space-y-3 max-w-md mx-auto lg:mx-0 lg:ml-auto w-full">
               <span className="text-xs font-bold text-slate-900 block">
                 Privacy & Security
               </span>
 
-              <div className="space-y-3 text-xs text-slate-600">
+              <div className="space-y-2 text-xs text-slate-600">
                 <div>
                   <strong className="text-slate-800 block">End-to-end group isolation</strong>
                   <span>Only invited members can view receipt details.</span>
@@ -674,7 +674,7 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <span className="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full inline-block">
                   100% Private · Zero Trackers
                 </span>
@@ -689,7 +689,7 @@ export default function LandingPage() {
           BOTTOM HERO CTA BANNER
           "More memories. Less mental math."
           ======================================================== */}
-      <section className="py-20 bg-[#281c74] text-white text-center select-none">
+      <section className="py-12 md:py-16 bg-[#281c74] text-white text-center select-none">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             More memories. Less mental math.

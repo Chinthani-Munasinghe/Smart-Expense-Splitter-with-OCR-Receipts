@@ -35,9 +35,9 @@ export default function OnboardingStep1() {
       subtitle="What should your friends call you?"
       footerNote="You can change this anytime in settings."
     >
-      <form onSubmit={handleContinue} className="space-y-5">
+      <form onSubmit={handleContinue} className="space-y-3.5 sm:space-y-4">
         {/* Input Field: Name with active purple outline */}
-        <div className="relative rounded-xl border-2 border-[#4338CA] px-3.5 py-2.5 bg-white flex items-center justify-between shadow-2xs">
+        <div className="relative rounded-xl border-2 border-[#4338CA] px-3.5 py-2 sm:py-2.5 bg-white flex items-center justify-between shadow-2xs">
           <div className="w-full">
             <label className="block text-[11px] font-medium text-slate-400 select-none">
               Name
@@ -55,11 +55,11 @@ export default function OnboardingStep1() {
         </div>
 
         {/* Welcome Greeting Lavender Card */}
-        <div className="p-5 rounded-2xl bg-[#F0EEFF] text-slate-900 space-y-2">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F0EEFF] text-slate-900 space-y-1.5">
           {/* Hand Icon */}
           <div className="text-[#4338CA]">
             <svg
-              className="w-6 h-6"
+              className="w-5 h-5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -84,10 +84,10 @@ export default function OnboardingStep1() {
         </div>
 
         {/* Continue Button */}
-        <div className="pt-2">
+        <div className="pt-1.5">
           <button
             type="submit"
-            className="w-full py-3.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 sm:py-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
             <span>Continue</span>

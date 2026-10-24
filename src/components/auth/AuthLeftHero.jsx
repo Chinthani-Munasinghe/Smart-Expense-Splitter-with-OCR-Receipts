@@ -4,14 +4,14 @@ import { ArrowRight, Check } from 'lucide-react';
 
 export default function AuthLeftHero() {
   return (
-    <div className="relative hidden lg:flex lg:w-1/2 min-h-screen bg-[#281c74] text-white flex-col justify-between p-10 xl:p-14 overflow-hidden select-none">
+    <div className="relative hidden lg:flex lg:w-1/2 min-h-screen bg-[#281c74] text-white flex-col justify-between p-7 xl:p-10 overflow-hidden select-none">
       {/* Top Brand Logo */}
       <div className="z-10">
         <Link to="/" className="inline-flex items-center gap-2.5 group">
           {/* Exact Brand Icon from Figma */}
-          <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white shadow-sm backdrop-blur-xs">
+          <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white shadow-2xs backdrop-blur-xs">
             <svg
-              className="w-5 h-5 text-white"
+              className="w-4.5 h-4.5 text-white"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -26,27 +26,27 @@ export default function AuthLeftHero() {
               <line x1="10" y1="9" x2="8" y2="9" />
             </svg>
           </div>
-          <span className="text-xl font-bold tracking-tight text-white font-sans">
+          <span className="text-lg font-bold tracking-tight text-white font-sans">
             smartsplit
           </span>
         </Link>
       </div>
 
       {/* Middle Content: Heading + Floating Preview Card */}
-      <div className="z-10 my-auto py-8 max-w-lg">
+      <div className="z-10 my-auto py-4 max-w-lg">
         {/* Main Hero Typography */}
-        <h1 className="text-4xl xl:text-[44px] font-extrabold text-white tracking-tight leading-[1.15] mb-3">
+        <h1 className="text-3xl xl:text-[38px] font-extrabold text-white tracking-tight leading-[1.15] mb-2">
           The best moments<br />
           aren’t about money.
         </h1>
-        <p className="text-base text-indigo-200/90 font-normal mb-8">
+        <p className="text-sm text-indigo-200/90 font-normal mb-5">
           Split expenses smarter. Settle up easier.
         </p>
 
         {/* Floating White Card matching Figma */}
-        <div className="bg-white rounded-2xl p-6 text-slate-900 shadow-2xl border border-white/20 w-full max-w-md">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 text-slate-900 shadow-2xl border border-white/20 w-full max-w-md">
           {/* Card Group Title */}
-          <div className="text-sm font-extrabold text-slate-900 mb-4">
+          <div className="text-xs sm:text-sm font-extrabold text-slate-900 mb-3">
             Weekend in Ella
           </div>
 

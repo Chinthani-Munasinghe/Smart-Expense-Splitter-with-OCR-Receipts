@@ -26,30 +26,30 @@ export default function ExpenseDetailsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       {/* 1. Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
             {data.title}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             {data.subtitle}
           </p>
         </div>
 
         {/* Action Buttons: Edit and Delete */}
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+        <div className="flex items-center gap-2 self-start sm:self-auto">
           <Link
             to="/expenses/add"
-            className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
             Edit
           </Link>
           <button
             type="button"
             onClick={() => setShowDeleteConfirm(true)}
-            className="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
             Delete
           </button>
@@ -57,19 +57,14 @@ export default function ExpenseDetailsPage() {
       </div>
 
       {/* 2. Main Two-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         {/* LEFT COLUMN: Record, Item Breakdown, Activity (~60%) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-4">
           {/* Card 1: Expense record */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-5">
-            <span className="text-xs font-bold text-slate-700 block">
-              Expense record
-            </span>
-
-            {/* Total and Status Badge */}
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-3xl font-black text-slate-900 tracking-tight">
-                {data.totalAmountFormatted}
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 md:p-6 space-y-3.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-slate-700 block">
+                Expense record
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-xs font-bold border border-[#FDE68A]">
                 <Clock className="w-3 h-3 stroke-[2.2]" />
@@ -77,23 +72,44 @@ export default function ExpenseDetailsPage() {
               </span>
             </div>
 
-            {/* Payer Row */}
-            <div className="flex items-center gap-2.5 pt-1">
-              <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
-                C
+            {/* Horizontal Layout for Desktop (Expense | Payer | Date | Amount), switches to 2-col/stack on mobile */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Expense
+                </span>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 truncate">
+                  {data.title}
+                </div>
               </div>
               <div>
-                <div className="text-xs font-bold text-slate-900">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Payer
+                </span>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 truncate">
                   {data.payerText}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  {data.payerSubtext}
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Date
+                </span>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">
+                  08 Oct 2026
+                </div>
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Amount
+                </span>
+                <div className="text-xs sm:text-sm font-extrabold text-[#4338CA] mt-0.5">
+                  {data.totalAmountFormatted}
                 </div>
               </div>
             </div>
 
             {/* Reviewed Receipt Green Alert Box */}
-            <div className="p-4 rounded-xl bg-[#E6F9F0] border border-[#A7F3D0] space-y-1">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-[#E6F9F0] border border-[#A7F3D0] space-y-0.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0A854C]">
                 <CheckCircle2 className="w-4 h-4 stroke-[2.2]" />
                 <span>Reviewed receipt</span>
@@ -108,7 +124,7 @@ export default function ExpenseDetailsPage() {
               <button
                 type="button"
                 onClick={() => setShowReceiptModal(true)}
-                className="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <Receipt className="w-4 h-4 text-slate-600" />
                 <span>View Receipt</span>
@@ -117,8 +133,8 @@ export default function ExpenseDetailsPage() {
           </div>
 
           {/* Card 2: Item breakdown */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-4">
-            <span className="text-sm font-bold text-slate-900 block">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 block">
               Item breakdown
             </span>
 
@@ -126,7 +142,7 @@ export default function ExpenseDetailsPage() {
               {data.items.map((item, idx) => (
                 <div
                   key={idx}
-                  className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
+                  className="py-2.5 sm:py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
                 >
                   <div>
                     <div className="text-xs sm:text-sm font-bold text-slate-900">
@@ -145,12 +161,12 @@ export default function ExpenseDetailsPage() {
           </div>
 
           {/* Card 3: Activity */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-4">
-            <span className="text-sm font-bold text-slate-900 block">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-2.5">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 block">
               Activity
             </span>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {data.activity.map((act, idx) => (
                 <div key={idx} className="flex items-center justify-between gap-3 text-xs">
                   <span className="font-bold text-slate-900">{act.title}</span>
@@ -164,18 +180,18 @@ export default function ExpenseDetailsPage() {
         </div>
 
         {/* RIGHT COLUMN: Member shares, Settlement status, Receipt paper (~40%) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4">
           {/* Card 1: Member shares */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-            <span className="text-sm font-bold text-slate-900 block">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 block">
               Member shares
             </span>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {data.memberShares.map((m, idx) => (
                 <div key={idx} className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                       {m.initial}
                     </div>
                     <div>
@@ -194,12 +210,12 @@ export default function ExpenseDetailsPage() {
               ))}
             </div>
 
-            <p className="text-xs text-slate-400 pt-1">
+            <p className="text-[11px] text-slate-400 pt-0.5">
               Daham · Not participating · LKR 0.00
             </p>
 
             {/* Calculation details purple info box */}
-            <div className="p-3.5 rounded-xl bg-[#EDE9FE]/70 border border-[#DDD6FE] flex items-start gap-2.5">
+            <div className="p-3 rounded-xl bg-[#EDE9FE]/70 border border-[#DDD6FE] flex items-start gap-2.5">
               <Info className="w-4 h-4 text-[#4338CA] shrink-0 mt-0.5" />
               <p className="text-xs text-slate-600 leading-relaxed">
                 <strong className="text-[#4338CA]">Calculation details: </strong>
@@ -208,11 +224,11 @@ export default function ExpenseDetailsPage() {
             </div>
 
             {/* View Calculation Details button */}
-            <div className="pt-1">
+            <div className="pt-0.5">
               <button
                 type="button"
                 onClick={() => setShowCalculationModal(true)}
-                className="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs cursor-pointer"
               >
                 View Calculation Details
               </button>
@@ -220,9 +236,9 @@ export default function ExpenseDetailsPage() {
           </div>
 
           {/* Card 2: Settlement status */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-900 block">
+              <span className="text-xs sm:text-sm font-bold text-slate-900 block">
                 Settlement status
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] text-[11px] font-bold border border-[#FDE68A]">
@@ -231,7 +247,7 @@ export default function ExpenseDetailsPage() {
               </span>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2 pt-0.5">
               {data.settlements.map((s, idx) => (
                 <div key={idx} className="flex items-center justify-between text-xs font-bold">
                   <span className="text-slate-800">{s.title}</span>
@@ -240,13 +256,13 @@ export default function ExpenseDetailsPage() {
               ))}
             </div>
 
-            <p className="text-[11px] text-slate-400 pt-2 leading-relaxed border-t border-slate-100">
+            <p className="text-[11px] text-slate-400 pt-1.5 leading-relaxed border-t border-slate-100">
               This expense's obligations are separate from the group net balance and other settlement examples.
             </p>
           </div>
 
           {/* Card 3: Monospace Paper Receipt Box */}
-          <div className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 font-mono text-xs space-y-3 select-none">
+          <div className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 font-mono text-xs space-y-2.5 select-none">
             <div className="text-center space-y-0.5">
               <h4 className="font-extrabold tracking-widest text-slate-900 text-sm">
                 {data.receiptPaper.merchant}
@@ -256,9 +272,9 @@ export default function ExpenseDetailsPage() {
               </p>
             </div>
 
-            <div className="border-t border-dashed border-slate-300 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-1.5"></div>
 
-            <div className="space-y-1.5 text-slate-700 text-[11px]">
+            <div className="space-y-1 text-slate-700 text-[11px]">
               {data.receiptPaper.lineItems.map((item, idx) => (
                 <div key={idx} className="flex justify-between">
                   <span>{item.name}</span>
@@ -267,7 +283,7 @@ export default function ExpenseDetailsPage() {
               ))}
             </div>
 
-            <div className="border-t border-dashed border-slate-300 my-2"></div>
+            <div className="border-t border-dashed border-slate-300 my-1.5"></div>
 
             <div className="space-y-1 text-slate-700 text-[11px]">
               <div className="flex justify-between">
@@ -293,7 +309,7 @@ export default function ExpenseDetailsPage() {
               <span>{data.receiptPaper.total}</span>
             </div>
 
-            <div className="pt-2 text-center text-[10px] text-slate-400 uppercase tracking-wider">
+            <div className="pt-1 text-center text-[10px] text-slate-400 uppercase tracking-wider">
               THANK YOU · PLEASE COME AGAIN
             </div>
           </div>

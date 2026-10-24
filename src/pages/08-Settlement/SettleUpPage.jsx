@@ -67,14 +67,14 @@ export default function SettleUpPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-4 sm:space-y-5">
       {/* Top Header */}
       <div>
         <button
           onClick={() => navigate('/settlement/smart')}
-          className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-800 mb-2 transition-colors"
+          className="inline-flex items-center text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 mb-1 transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Optimizer
+          <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Optimizer
         </button>
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
@@ -82,42 +82,42 @@ export default function SettleUpPage() {
           </span>
           <span className="text-xs text-slate-500">Group: {activeGroup.name}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
           Settle Up Payment
         </h1>
-        <p className="text-sm text-slate-600 mt-1">
+        <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
           Record a payment made to settle your outstanding balance.
         </p>
       </div>
 
       {/* Main Settlement Form Card */}
-      <form onSubmit={handleProceed} className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleProceed} className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 md:p-6 space-y-4">
         {/* Recipient & Payer Badge */}
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shadow-2xs">
               {target.from[0]}
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 block">
                 Payer (You)
               </span>
-              <span className="text-sm font-bold text-slate-900">{target.from}</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-900">{target.from}</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600">
-            <ArrowRight className="w-4 h-4" />
+          <div className="flex items-center justify-center w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-600">
+            <ArrowRight className="w-3.5 h-3.5" />
           </div>
 
-          <div className="flex items-center gap-3 text-right">
+          <div className="flex items-center gap-2.5 sm:gap-3 text-right">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 block">
                 Recipient
               </span>
-              <span className="text-sm font-bold text-slate-900">{target.to}</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-900">{target.to}</span>
             </div>
-            <div className="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs sm:text-sm shadow-2xs">
               {target.to[0]}
             </div>
           </div>
@@ -125,33 +125,33 @@ export default function SettleUpPage() {
 
         {/* Amount Input */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          <label className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
             Settlement Amount (LKR)
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-600 font-extrabold text-lg">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-600 font-extrabold text-base">
               LKR
             </div>
             <input
               type="number"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full pl-16 pr-4 py-3.5 text-2xl font-extrabold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition-all"
+              className="w-full pl-14 pr-3.5 py-2.5 sm:py-3 text-xl sm:text-2xl font-extrabold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition-all"
               required
               min="1"
             />
           </div>
-          <span className="text-xs text-slate-600 mt-1.5 block">
+          <span className="text-[11px] text-slate-600 mt-1 block">
             Suggested by Smart Settlement algorithm for complete balance resolution.
           </span>
         </div>
 
         {/* Payment Method Selector */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+          <label className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
             How was or will this be paid?
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {paymentMethods.map(m => {
               const Icon = m.icon;
               const isSelected = paymentMethod === m.id;
@@ -160,19 +160,19 @@ export default function SettleUpPage() {
                   key={m.id}
                   type="button"
                   onClick={() => setPaymentMethod(m.id)}
-                  className={`p-3.5 rounded-xl border text-left transition-all ${
+                  className={`p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     isSelected
                       ? 'border-indigo-600 bg-indigo-50/50 ring-2 ring-indigo-600/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
                   <Icon
-                    className={`w-5 h-5 mb-2 ${
+                    className={`w-4 h-4 mb-1.5 ${
                       isSelected ? 'text-indigo-600' : 'text-slate-500'
                     }`}
                   />
                   <div className="text-xs font-bold text-slate-900">{m.label}</div>
-                  <div className="text-[11px] text-slate-600 mt-0.5 leading-tight">{m.desc}</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5 leading-tight">{m.desc}</div>
                 </button>
               );
             })}
@@ -182,13 +182,13 @@ export default function SettleUpPage() {
         {/* Bank Selection if Bank Transfer */}
         {paymentMethod === 'Bank Transfer' && (
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            <label className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
               Select Bank / Channel
             </label>
             <select
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
-              className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600"
             >
               <option value="Commercial Bank of Ceylon">Commercial Bank of Ceylon (ComBank)</option>
               <option value="Sampath Bank">Sampath Bank PLC</option>
@@ -201,7 +201,7 @@ export default function SettleUpPage() {
 
         {/* Note input */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+          <label className="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
             Reference / Note (Optional)
           </label>
           <input
@@ -209,12 +209,12 @@ export default function SettleUpPage() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="e.g. Ella weekend dinner settlement"
-            className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600"
           />
         </div>
 
         {/* Note Notice */}
-        <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-2.5">
+        <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-2.5">
           <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <p className="text-xs text-amber-900 leading-relaxed">
             SmartSplit records this transaction on the shared ledger. No actual money will be deducted from your bank accounts here.
@@ -222,13 +222,13 @@ export default function SettleUpPage() {
         </div>
 
         {/* Submit Button */}
-        <div className="pt-2">
+        <div className="pt-1">
           <button
             type="submit"
-            className="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+            className="w-full py-2.5 sm:py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-xs hover:shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Review & Mark as Settled</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </form>

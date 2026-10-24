@@ -57,21 +57,21 @@ export default function AddExpensePage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       {/* 1. Page Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
             Add Expense
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
             Weekend in Ella · Add a shared expense
           </p>
         </div>
 
         <Link
           to="/receipt/upload"
-          className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+          className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
           <Scan className="w-4 h-4 text-slate-600" />
           <span>Scan Receipt</span>
@@ -79,22 +79,22 @@ export default function AddExpensePage() {
       </div>
 
       {/* 2. Main Two-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         {/* LEFT COLUMN: Expense Details (~60%) */}
         <form
           onSubmit={handleSubmit}
-          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-5"
+          className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 md:p-6 space-y-3.5 sm:space-y-4"
         >
-          <span className="text-base font-bold text-slate-900 block">
+          <span className="text-sm sm:text-base font-bold text-slate-900 block">
             Expense details
           </span>
 
           {/* Expense Name (Focused active purple border) */}
-          <div className="p-3 rounded-xl border-2 border-[#4338CA] bg-white transition-all shadow-2xs">
+          <div className="p-2.5 sm:p-3 rounded-xl border-2 border-[#4338CA] bg-white transition-all shadow-2xs">
             <label className="text-[10px] font-bold uppercase tracking-wider text-[#4338CA] block">
               Expense name
             </label>
-            <div className="flex items-center justify-between mt-1">
+            <div className="flex items-center justify-between mt-0.5">
               <input
                 type="text"
                 required
@@ -108,13 +108,13 @@ export default function AddExpensePage() {
           </div>
 
           {/* Amount & Currency Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Amount */}
-            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs">
+            <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white shadow-2xs">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                 Amount
               </label>
-              <div className="flex items-center justify-between mt-1">
+              <div className="flex items-center justify-between mt-0.5">
                 <input
                   type="text"
                   required
@@ -130,11 +130,11 @@ export default function AddExpensePage() {
             </div>
 
             {/* Currency */}
-            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+            <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                 Currency
               </label>
-              <div className="flex items-center justify-between mt-1">
+              <div className="flex items-center justify-between mt-0.5">
                 <select
                   value={currency}
                   disabled
@@ -148,13 +148,13 @@ export default function AddExpensePage() {
           </div>
 
           {/* Paid by & Date Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Paid by */}
-            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+            <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                 Paid by
               </label>
-              <div className="flex items-center justify-between mt-1">
+              <div className="flex items-center justify-between mt-0.5">
                 <select
                   value={paidBy}
                   onChange={(e) => setPaidBy(e.target.value)}
@@ -170,11 +170,11 @@ export default function AddExpensePage() {
             </div>
 
             {/* Date */}
-            <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+            <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                 Date
               </label>
-              <div className="flex items-center justify-between mt-1">
+              <div className="flex items-center justify-between mt-0.5">
                 <select
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
@@ -190,11 +190,11 @@ export default function AddExpensePage() {
           </div>
 
           {/* Category */}
-          <div className="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
+          <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white shadow-2xs relative">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Category
             </label>
-            <div className="flex items-center justify-between mt-1">
+            <div className="flex items-center justify-between mt-0.5">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -211,11 +211,11 @@ export default function AddExpensePage() {
           </div>
 
           {/* Notes */}
-          <div className="p-3 rounded-xl border border-slate-200 bg-white transition-all shadow-2xs">
+          <div className="p-2.5 sm:p-3 rounded-xl border border-slate-200 bg-white transition-all shadow-2xs">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
               Notes
             </label>
-            <div className="flex items-center justify-between mt-1">
+            <div className="flex items-center justify-between mt-0.5">
               <input
                 type="text"
                 value={notes}
@@ -228,14 +228,14 @@ export default function AddExpensePage() {
           </div>
 
           {/* Split Method Tabs */}
-          <div className="pt-2 space-y-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="pt-1 space-y-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
               {methods.map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setSplitMethod(m)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                     splitMethod === m
                       ? 'bg-[#EDE9FE] text-[#4338CA]'
                       : 'bg-white hover:bg-slate-50 text-slate-600 border border-slate-200/80'
@@ -260,15 +260,15 @@ export default function AddExpensePage() {
           </div>
 
           {/* Participant Split Allocations (matching active method) */}
-          <div className="space-y-3 pt-1">
+          <div className="space-y-2 pt-1">
             {splitMethod === 'Equal' &&
               addExpenseMockData.equalParticipants.map((p) => (
                 <div
                   key={p.name}
-                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                  className="p-2.5 sm:p-3 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
                       {p.initial}
                     </div>
                     <div>
@@ -290,10 +290,10 @@ export default function AddExpensePage() {
               addExpenseMockData.exactParticipants.map((p) => (
                 <div
                   key={p.name}
-                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                  className="p-2.5 sm:p-3 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
                       {p.initial}
                     </div>
                     <span className="text-xs font-bold text-slate-900">
@@ -313,10 +313,10 @@ export default function AddExpensePage() {
               addExpenseMockData.itemsParticipants.map((p) => (
                 <div
                   key={p.name}
-                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                  className="p-2.5 sm:p-3 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
                       {p.initial}
                     </div>
                     <div>
@@ -336,10 +336,10 @@ export default function AddExpensePage() {
               addExpenseMockData.equalParticipants.map((p) => (
                 <div
                   key={p.name}
-                  className="p-3.5 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
+                  className="p-2.5 sm:p-3 rounded-xl border border-slate-200/90 bg-white flex items-center justify-between shadow-2xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
                       {p.initial}
                     </div>
                     <div>
@@ -361,7 +361,7 @@ export default function AddExpensePage() {
           {/* Allocation Feedback Banner (Valid vs Invalid State from Figma) */}
           {!isSimulatedInvalid ? (
             /* VALID ALLOCATION STATE */
-            <div className="p-4 rounded-xl bg-[#E6F9F0] border border-[#A7F3D0] space-y-0.5">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-[#E6F9F0] border border-[#A7F3D0] space-y-0.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0A854C]">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>✓ LKR 9,000.00 allocated</span>
@@ -372,8 +372,8 @@ export default function AddExpensePage() {
             </div>
           ) : (
             /* IMMEDIATE INVALID FEEDBACK STATE (from Figma Images 1, 2, 3) */
-            <div className="space-y-3">
-              <div className="p-3.5 rounded-xl border-2 border-[#DC2626] bg-white flex items-start justify-between">
+            <div className="space-y-2.5">
+              <div className="p-3 rounded-xl border-2 border-[#DC2626] bg-white flex items-start justify-between">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                     Allocated total
@@ -388,7 +388,7 @@ export default function AddExpensePage() {
                 <AlertCircle className="w-4 h-4 text-[#DC2626] shrink-0" />
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FEE2E2] border border-[#FECACA] flex items-center gap-2 text-xs font-bold text-[#DC2626]">
+              <div className="p-3 rounded-xl bg-[#FEE2E2] border border-[#FECACA] flex items-center gap-2 text-xs font-bold text-[#DC2626]">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>Your split must equal LKR 9,000.00</span>
               </div>
@@ -408,17 +408,17 @@ export default function AddExpensePage() {
           </div>
 
           {/* Form Action Buttons */}
-          <div className="flex items-center gap-3 pt-2">
+          <div className="flex items-center gap-2.5 pt-1">
             <Link
               to="/groups"
-              className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
             >
               Cancel
             </Link>
             <button
               type="submit"
               disabled={isSimulatedInvalid}
-              className={`px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-xs transition-all cursor-pointer ${
+              className={`px-4.5 py-2 rounded-xl text-white text-xs font-bold shadow-xs transition-all cursor-pointer ${
                 isSimulatedInvalid
                   ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
                   : 'bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A]'
@@ -430,22 +430,22 @@ export default function AddExpensePage() {
         </form>
 
         {/* RIGHT COLUMN: Live Split Total & Attach Receipt (~40%) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4">
           {/* Card 1: Live split total */}
-          <div className="bg-[#EDE9FE]/50 rounded-2xl border border-[#DDD6FE] p-5 sm:p-6 space-y-4">
+          <div className="bg-[#EDE9FE]/50 rounded-2xl border border-[#DDD6FE] p-4 sm:p-5 space-y-3">
             <div>
               <span className="text-xs font-bold text-slate-700 block">
                 Live split total
               </span>
-              <div className="text-3xl font-black text-slate-900 mt-1 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5 tracking-tight">
                 {addExpenseMockData.liveSplit.totalFormatted}
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 mt-0.5">
                 {addExpenseMockData.liveSplit.summarySub}
               </p>
             </div>
 
-            <div className="space-y-2.5 pt-2 border-t border-indigo-100">
+            <div className="space-y-2 pt-2 border-t border-indigo-100">
               {addExpenseMockData.liveSplit.shares.map((share) => (
                 <div
                   key={share.label}
@@ -457,20 +457,20 @@ export default function AddExpensePage() {
               ))}
             </div>
 
-            <p className="text-[11px] text-slate-400 pt-1 leading-relaxed">
+            <p className="text-[11px] text-slate-400 pt-0.5 leading-relaxed">
               {addExpenseMockData.liveSplit.footnote}
             </p>
           </div>
 
           {/* Card 2: Attach a receipt */}
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-3">
-            <span className="text-sm font-bold text-slate-900 block">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-2.5">
+            <span className="text-xs sm:text-sm font-bold text-slate-900 block">
               Attach a receipt
             </span>
 
             <Link
               to="/receipt/upload"
-              className="w-full py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition-all shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <Upload className="w-4 h-4 text-slate-600" />
               <span>Upload Receipt</span>

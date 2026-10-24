@@ -54,9 +54,9 @@ export default function OnboardingStep2() {
       subtitle="We'll tailor your starting experience. Choose all that fit."
       footerNote="You can change this anytime in settings."
     >
-      <div className="space-y-5">
+      <div className="space-y-3.5 sm:space-y-4">
         {/* Options List */}
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {options.map((option) => {
             const Icon = option.icon;
             const isSelected = selectedCategories.includes(option.id);
@@ -65,7 +65,7 @@ export default function OnboardingStep2() {
               <div
                 key={option.id}
                 onClick={() => toggleCategory(option.id)}
-                className={`p-3.5 rounded-xl border transition-all flex items-center justify-between cursor-pointer select-none ${
+                className={`p-2.5 sm:p-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer select-none ${
                   isSelected
                     ? 'border-[#4338CA] bg-[#EDE9FE]/80 shadow-2xs'
                     : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'
@@ -97,11 +97,11 @@ export default function OnboardingStep2() {
         </div>
 
         {/* Action Buttons Row */}
-        <div className="flex items-center gap-3 pt-3">
+        <div className="flex items-center gap-3 pt-2">
           <button
             type="button"
             onClick={() => navigate('/onboarding/1')}
-            className="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all cursor-pointer"
+            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all cursor-pointer"
           >
             Back
           </button>
@@ -109,7 +109,7 @@ export default function OnboardingStep2() {
           <button
             type="button"
             onClick={handleContinue}
-            className="flex-1 py-3.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 py-2.5 sm:py-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
             <span>Continue</span>

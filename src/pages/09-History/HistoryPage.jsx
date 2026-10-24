@@ -55,9 +55,9 @@ export default function HistoryPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-4 sm:space-y-5">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
@@ -65,10 +65,10 @@ export default function HistoryPage() {
             </span>
             <span className="text-xs text-slate-500">Group: {activeGroup.name}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
             Activity & History
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Complete verifiable timeline of all OCR scans, expense splits, corrections, and payments.
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function HistoryPage() {
         {/* Quick Action */}
         <button
           onClick={() => navigate('/receipt/upload')}
-          className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 self-start sm:self-auto transition-colors"
+          className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-2xs flex items-center justify-center gap-2 self-start sm:self-auto transition-colors cursor-pointer"
         >
           <Receipt className="w-4 h-4" />
           <span>Scan New Receipt</span>
@@ -84,9 +84,9 @@ export default function HistoryPage() {
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         {/* Category Filters */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
           {[
             { id: 'all', label: 'All Activity' },
             { id: 'settlements', label: 'Settlements' },
@@ -96,9 +96,9 @@ export default function HistoryPage() {
             <button
               key={tab.id}
               onClick={() => setFilterType(tab.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 filterType === tab.id
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-indigo-600 text-white shadow-2xs'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
             >
@@ -108,7 +108,7 @@ export default function HistoryPage() {
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full sm:w-60">
           <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -121,32 +121,32 @@ export default function HistoryPage() {
       </div>
 
       {/* Timeline List */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm divide-y divide-slate-100 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs divide-y divide-slate-100 overflow-hidden">
         {filteredHistory.length === 0 ? (
-          <div className="p-12 text-center text-slate-600">
-            <HistoryIcon className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-sm font-bold text-slate-800">No matching activities found</h3>
-            <p className="text-xs text-slate-600 mt-1">Try clearing your search query or switching filters.</p>
+          <div className="p-8 text-center text-slate-600">
+            <HistoryIcon className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+            <h3 className="text-xs sm:text-sm font-bold text-slate-800">No matching activities found</h3>
+            <p className="text-xs text-slate-600 mt-0.5">Try clearing your search query or switching filters.</p>
           </div>
         ) : (
           filteredHistory.map((item) => (
             <div
               key={item.id}
-              className="p-5 hover:bg-slate-50/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="p-3 sm:p-3.5 hover:bg-slate-50/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-2.5 sm:gap-3">
+                <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
                   {getBadgeIcon(item.type)}
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">{item.title}</h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
                       {item.category}
                     </span>
                     {item.status && (
-                      <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                      <span className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
                         item.status === 'Settled'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : item.status === 'Verified'
@@ -172,14 +172,14 @@ export default function HistoryPage() {
               </div>
 
               {item.amount !== null && (
-                <div className="text-right sm:shrink-0 pl-13 sm:pl-0">
-                  <div className={`text-base font-extrabold ${
+                <div className="text-right sm:shrink-0 pl-10 sm:pl-0">
+                  <div className={`text-sm sm:text-base font-extrabold ${
                     item.type === 'settlement' ? 'text-emerald-600' : 'text-slate-900'
                   }`}>
                     {item.type === 'settlement' ? '✓ ' : ''}
                     LKR {item.amount.toLocaleString()}
                   </div>
-                  <div className="text-[11px] text-slate-600">
+                  <div className="text-[10px] sm:text-[11px] text-slate-600">
                     {item.type === 'settlement' ? 'Cleared Payment' : 'Total Expense'}
                   </div>
                 </div>
@@ -190,14 +190,14 @@ export default function HistoryPage() {
       </div>
 
       {/* Audit Log Guarantee Badge */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+      <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-indigo-600" />
+          <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
           <span>Every receipt modification, line-item assignment, and settlement is recorded with an immutable timestamp.</span>
         </div>
         <button
           onClick={() => navigate('/dashboard')}
-          className="text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline flex items-center gap-1"
+          className="text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline flex items-center gap-1 shrink-0 ml-2 cursor-pointer"
         >
           <span>Dashboard</span>
           <ArrowRight className="w-3.5 h-3.5" />

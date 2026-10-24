@@ -34,9 +34,9 @@ export default function OnboardingStep3() {
       subtitle="Give your shared expenses a home. You can invite more people later."
       footerNote="You can skip this and create a group later."
     >
-      <form onSubmit={handleCreateGroup} className="space-y-4">
+      <form onSubmit={handleCreateGroup} className="space-y-3 sm:space-y-3.5">
         {/* GROUP NAME */}
-        <div className="relative rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white flex items-center justify-between shadow-2xs">
+        <div className="relative rounded-xl border border-slate-200 px-3.5 py-2 sm:py-2.5 bg-white flex items-center justify-between shadow-2xs">
           <div className="w-full">
             <label className="block text-[11px] font-medium text-slate-400 select-none">
               Group name
@@ -56,7 +56,7 @@ export default function OnboardingStep3() {
         {/* ROW: GROUP TYPE & CURRENCY DROPDOWNS */}
         <div className="grid grid-cols-2 gap-3">
           {/* Group Type Dropdown */}
-          <div className="relative rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white flex items-center justify-between shadow-2xs">
+          <div className="relative rounded-xl border border-slate-200 px-3.5 py-2 sm:py-2.5 bg-white flex items-center justify-between shadow-2xs">
             <div className="w-full">
               <label className="block text-[11px] font-medium text-slate-400 select-none">
                 Group type
@@ -76,7 +76,7 @@ export default function OnboardingStep3() {
           </div>
 
           {/* Currency Dropdown */}
-          <div className="relative rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white flex items-center justify-between shadow-2xs">
+          <div className="relative rounded-xl border border-slate-200 px-3.5 py-2 sm:py-2.5 bg-white flex items-center justify-between shadow-2xs">
             <div className="w-full">
               <label className="block text-[11px] font-medium text-slate-400 select-none">
                 Currency
@@ -97,7 +97,7 @@ export default function OnboardingStep3() {
         </div>
 
         {/* ADD MEMBERS INPUT */}
-        <div className="rounded-xl border border-slate-200 px-3.5 py-2.5 bg-white shadow-2xs">
+        <div className="rounded-xl border border-slate-200 px-3.5 py-2 sm:py-2.5 bg-white shadow-2xs">
           <div className="flex items-center justify-between">
             <div className="w-full">
               <label className="block text-[11px] font-medium text-slate-400 select-none">
@@ -113,13 +113,13 @@ export default function OnboardingStep3() {
             </div>
             <Pencil className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
           </div>
-          <p className="text-[11px] text-slate-400 mt-1 select-none">
+          <p className="text-[11px] text-slate-400 mt-0.5 select-none">
             Invitations are sent when you create the group.
           </p>
         </div>
 
         {/* MEMBER AVATARS & NAMES PREVIEW ROW */}
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex items-center gap-2 pt-0.5">
           <div className="flex items-center gap-1.5">
             <div className="w-6 h-6 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center">
               C
@@ -140,18 +140,18 @@ export default function OnboardingStep3() {
         </div>
 
         {/* ACTION BUTTONS ROW */}
-        <div className="flex items-center gap-3 pt-3">
+        <div className="flex items-center gap-3 pt-2">
           <button
             type="button"
             onClick={() => navigate('/onboarding/2')}
-            className="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all cursor-pointer"
+            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-all cursor-pointer"
           >
             Back
           </button>
 
           <button
             type="submit"
-            className="flex-1 py-3.5 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 py-2.5 sm:py-3 rounded-xl bg-[#4338CA] hover:bg-[#3730A3] active:bg-[#2F278A] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
             <span>Create Group & Continue</span>

@@ -38,24 +38,24 @@ function SectionCard({ title, icon: Icon, children, color = 'violet' }) {
   };
 
   return (
-    <section className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md ${colors[color] || colors.violet}`}>
-      <div className={`flex items-center gap-3 border-b bg-gradient-to-r p-4 ${colors[color] || colors.violet}`}>
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-violet-600 shadow-sm">
-          <Icon size={21} />
+    <section className={`overflow-hidden rounded-2xl border bg-white shadow-2xs transition hover:shadow-xs ${colors[color] || colors.violet}`}>
+      <div className={`flex items-center gap-2.5 border-b bg-gradient-to-r p-3 sm:p-3.5 ${colors[color] || colors.violet}`}>
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-violet-600 shadow-2xs">
+          <Icon size={18} />
         </div>
-        <h2 className="font-bold text-slate-900">{title}</h2>
+        <h2 className="text-sm sm:text-base font-bold text-slate-900">{title}</h2>
       </div>
-      <div className="p-4 sm:p-5">{children}</div>
+      <div className="p-3.5 sm:p-4">{children}</div>
     </section>
   );
 }
 
 function Toggle({ label, description, checked, onChange, icon: Icon }) {
   return (
-    <div className="flex items-center gap-3 border-b border-violet-100 py-3 last:border-0">
+    <div className="flex items-center gap-3 border-b border-violet-100 py-2 sm:py-2.5 last:border-0">
       {Icon && (
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-          <Icon size={18} />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+          <Icon size={16} />
         </div>
       )}
 
@@ -150,61 +150,59 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className={`min-h-screen p-4 sm:p-6 lg:p-7 ${
-      darkMode ? 'bg-slate-900' : 'bg-[#F7F5FF]'
-    }`}>
-      <div className="mx-auto max-w-[1500px] space-y-5">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="mx-auto max-w-[1500px] space-y-4">
 
         {/* Breadcrumb */}
         <div className="flex items-center justify-between gap-3">
-          <p className={`text-sm ${darkMode ? 'text-slate-300' : 'text-slate-500'}`}>
-            Personal workspace <span className="mx-2">/</span>
+          <p className={`text-xs sm:text-sm ${darkMode ? 'text-slate-300' : 'text-slate-500'}`}>
+            Personal workspace <span className="mx-1.5">/</span>
             <span className={`font-semibold ${darkMode ? 'text-white' : 'text-slate-800'}`}>
               Settings
             </span>
           </p>
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 font-bold text-xs text-violet-700">
             {profile.name.charAt(0).toUpperCase() || 'U'}
           </div>
         </div>
 
         {/* Colourful hero banner */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-violet-800 via-purple-600 to-fuchsia-500 px-5 py-7 text-white shadow-lg sm:px-8 sm:py-8">
+        <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-r from-violet-800 via-purple-600 to-fuchsia-500 px-4 py-4 sm:px-6 sm:py-5 text-white shadow-sm">
           <div className="pointer-events-none absolute -right-8 -top-20 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
           <div className="pointer-events-none absolute bottom-[-80px] right-1/4 h-44 w-44 rounded-full bg-pink-300/20 blur-2xl" />
 
-          <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/15 shadow-inner backdrop-blur">
-                <Settings size={34} />
+          <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/30 bg-white/15 shadow-inner backdrop-blur">
+                <Settings size={26} />
               </div>
               <div>
-                <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-purple-100">
-                  <Sparkles size={14} /> Personalise your space
+                <p className="mb-0.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-purple-100">
+                  <Sparkles size={12} /> Personalise your space
                 </p>
-                <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                   Settings
                 </h1>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-purple-100">
+                <p className="mt-0.5 max-w-xl text-xs sm:text-sm text-purple-100">
                   Manage your profile, preferences and SmartSplit experience.
                 </p>
               </div>
             </div>
 
-            <div className="hidden items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur sm:flex">
-              <div className="rounded-xl bg-white/15 p-3">
-                <SlidersHorizontal size={27} />
+            <div className="hidden items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 p-2.5 sm:p-3 backdrop-blur sm:flex">
+              <div className="rounded-lg bg-white/15 p-2">
+                <SlidersHorizontal size={20} />
               </div>
               <div>
-                <p className="font-semibold">Your workspace</p>
-                <p className="text-xs text-purple-100">Make it yours</p>
+                <p className="text-xs font-semibold">Your workspace</p>
+                <p className="text-[10px] text-purple-100">Make it yours</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Tabs */}
-        <nav className="flex gap-2 overflow-x-auto pb-1" aria-label="Settings sections">
+        <nav className="flex gap-2 overflow-x-auto pb-0.5" aria-label="Settings sections">
           {tabs.map(({ label, icon: Icon }) => (
             <button
               type="button"
@@ -218,13 +216,13 @@ export default function SettingsPage() {
                   'security-settings'
                 )?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                 activeTab === label
-                  ? 'bg-violet-600 text-white shadow-md shadow-violet-200'
+                  ? 'bg-violet-600 text-white shadow-2xs'
                   : 'border border-violet-100 bg-white text-slate-600 hover:border-violet-300 hover:bg-violet-50'
               }`}
             >
-              <Icon size={17} />
+              <Icon size={15} />
               {label}
             </button>
           ))}
@@ -236,8 +234,8 @@ export default function SettingsPage() {
           {/* Profile */}
           <div id="profile-settings" className="scroll-mt-5">
             <SectionCard title="Profile Information" icon={UserRound}>
-              <div className="mb-5 flex flex-wrap items-center gap-4">
-                <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-200 to-fuchsia-200 text-2xl font-extrabold text-violet-800 ring-4 ring-violet-50">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-200 to-fuchsia-200 text-xl font-extrabold text-violet-800 ring-4 ring-violet-50">
                   {profile.name.charAt(0).toUpperCase() || 'U'}
                   <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-violet-600 text-white">
                     <Camera size={13} />

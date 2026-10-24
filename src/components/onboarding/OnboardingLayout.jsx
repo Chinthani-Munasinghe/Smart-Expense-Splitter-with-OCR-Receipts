@@ -10,7 +10,7 @@ export default function OnboardingLayout({
   children
 }) {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between p-6 sm:p-10 font-sans text-slate-900 select-none">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-between p-4 sm:p-6 md:p-8 font-sans text-slate-900 select-none">
       {/* Top Header Logo */}
       <div className="max-w-5xl w-full mx-auto flex items-center justify-between">
         <Link to="/" className="inline-flex items-center gap-2.5 group">
@@ -40,8 +40,8 @@ export default function OnboardingLayout({
       </div>
 
       {/* Centered White Card Container matching Figma */}
-      <div className="my-auto py-6 max-w-[560px] w-full mx-auto">
-        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-7 sm:p-9 space-y-6">
+      <div className="my-auto py-3 sm:py-5 max-w-[500px] w-full mx-auto">
+        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 md:p-7 space-y-4 sm:space-y-5">
           
           {/* Top 3-Segment Progress Bar */}
           <div className="grid grid-cols-3 gap-2">
@@ -72,7 +72,7 @@ export default function OnboardingLayout({
 
           {/* Header Typography */}
           <div className="space-y-1">
-            <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
               {title}
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 font-normal">
@@ -81,7 +81,7 @@ export default function OnboardingLayout({
           </div>
 
           {/* Body Content */}
-          <div className="pt-1">
+          <div className="pt-0.5">
             {children}
           </div>
 
@@ -89,14 +89,14 @@ export default function OnboardingLayout({
 
         {/* Footer Note under card */}
         {footerNote && (
-          <p className="text-xs text-slate-400 text-left mt-4 px-2">
+          <p className="text-xs text-slate-400 text-left mt-3 px-2">
             {footerNote}
           </p>
         )}
       </div>
 
       {/* Bottom spacer */}
-      <div className="h-4"></div>
+      <div className="h-2"></div>
     </div>
   );
 }

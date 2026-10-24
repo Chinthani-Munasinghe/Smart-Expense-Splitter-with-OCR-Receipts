@@ -168,29 +168,26 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
-      <div className="mx-auto max-w-7xl">
+    <div className="space-y-4 sm:space-y-5">
+      <div className="mx-auto max-w-7xl space-y-4">
 
         {/* Page heading */}
-        <div className="mb-7 flex flex-col gap-4 sm:flex-row
-          sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-2 text-sm text-slate-500">
+            <div className="mb-1 text-xs text-slate-500">
               Personal workspace / Notifications
             </div>
 
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center
-                justify-center rounded-2xl bg-indigo-100">
-                <Bell className="h-6 w-6 text-indigo-600" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100">
+                <Bell className="h-4.5 w-4.5 text-indigo-600" />
               </div>
 
               <div>
-                <h1 className="text-2xl font-bold text-slate-900
-                  sm:text-3xl">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
                   Notifications
                 </h1>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500">
                   Stay updated on expenses, payments and group activity.
                 </p>
               </div>
@@ -200,117 +197,104 @@ export default function NotificationsPage() {
           <button
             onClick={markAllAsRead}
             disabled={unreadCount === 0}
-            className="inline-flex items-center justify-center gap-2
-              rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold
-              text-white shadow-sm transition hover:bg-indigo-700
-              disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 self-start sm:self-auto cursor-pointer"
           >
-            <CheckCheck className="h-4 w-4" />
+            <CheckCheck className="h-3.5 w-3.5" />
             Mark all as read
           </button>
         </div>
 
         {/* Summary cards */}
-        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200
-            bg-white p-5 shadow-sm">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500">
                 Total notifications
               </span>
-              <Bell className="h-5 w-5 text-indigo-600" />
+              <Bell className="h-4 w-4 text-indigo-600" />
             </div>
-            <p className="mt-3 text-3xl font-bold text-slate-900">
+            <p className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900">
               {notifications.length}
             </p>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-0.5 text-[11px] text-slate-400">
               All your recent activity
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200
-            bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500">
                 Unread notifications
               </span>
-              <div className="rounded-lg bg-indigo-50 p-2">
-                <CircleCheck className="h-5 w-5 text-indigo-600" />
+              <div className="rounded-lg bg-indigo-50 p-1.5">
+                <CircleCheck className="h-4 w-4 text-indigo-600" />
               </div>
             </div>
-            <p className="mt-3 text-3xl font-bold text-indigo-600">
+            <p className="mt-1.5 text-xl sm:text-2xl font-bold text-indigo-600">
               {unreadCount}
             </p>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-0.5 text-[11px] text-slate-400">
               Notifications to review
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200
-            bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500">
                 Categories
               </span>
-              <Users className="h-5 w-5 text-violet-600" />
+              <Users className="h-4 w-4 text-violet-600" />
             </div>
-            <p className="mt-3 text-3xl font-bold text-slate-900">
+            <p className="mt-1.5 text-xl sm:text-2xl font-bold text-slate-900">
               3
             </p>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-0.5 text-[11px] text-slate-400">
               Payments, expenses and groups
             </p>
           </div>
         </div>
 
         {/* Notification list */}
-        <div className="overflow-hidden rounded-2xl border
-          border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs">
 
-          <div className="border-b border-slate-100 p-4 sm:p-6">
-            <div className="mb-5 flex flex-col gap-4
-              lg:flex-row lg:items-center lg:justify-between">
+          <div className="border-b border-slate-100 p-3 sm:p-4">
+            <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-sm sm:text-base font-bold text-slate-900">
                   Recent activity
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500">
                   View and manage your notifications.
                 </p>
               </div>
 
-              <div className="relative w-full lg:max-w-sm">
-                <Search className="absolute left-3 top-1/2
-                  h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <div className="relative w-full lg:max-w-xs">
+                <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search notifications..."
-                  className="w-full rounded-xl border border-slate-200
-                    bg-slate-50 py-3 pl-10 pr-4 text-sm outline-none
-                    transition focus:border-indigo-400
-                    focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-xs outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
             </div>
 
             {/* Filter tabs */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {filters.map((filter) => (
                 <button
                   key={filter}
                   onClick={() => setActiveFilter(filter)}
-                  className={`rounded-xl px-4 py-2 text-sm font-semibold
-                    transition ${
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     activeFilter === filter
-                      ? "bg-indigo-600 text-white"
+                      ? "bg-indigo-600 text-white shadow-2xs"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
                   {filter}
                   {filter === "Unread" && unreadCount > 0 && (
-                    <span className="ml-2 rounded-full bg-white/20 px-2 py-0.5">
+                    <span className="ml-1.5 rounded-full bg-white/20 px-1.5 py-0.2 text-[10px]">
                       {unreadCount}
                     </span>
                   )}
@@ -328,17 +312,14 @@ export default function NotificationsPage() {
                 return (
                   <div
                     key={item.id}
-                    className={`group flex gap-3 border-b
-                      border-slate-100 p-4 transition last:border-b-0
-                      sm:gap-4 sm:p-5 ${
+                    className={`group flex gap-3 border-b border-slate-100 p-3 transition last:border-b-0 sm:gap-3.5 sm:p-3.5 ${
                       item.unread
                         ? "bg-indigo-50/40"
                         : "bg-white hover:bg-slate-50"
                     }`}
                   >
-                    <div className={`flex h-11 w-11 shrink-0
-                      items-center justify-center rounded-xl ${item.bg}`}>
-                      <Icon className={`h-5 w-5 ${item.color}`} />
+                    <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.bg}`}>
+                      <Icon className={`h-4.5 w-4.5 ${item.color}`} />
                     </div>
 
                     <button
