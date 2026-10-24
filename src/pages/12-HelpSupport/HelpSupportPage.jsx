@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   HelpCircle,
   Search,
@@ -68,9 +69,15 @@ export default function HelpSupportPage() {
       <div className="mx-auto max-w-6xl space-y-4">
 
         {/* Breadcrumb */}
-        <p className="text-xs text-slate-500">
-          Personal workspace / Help & Support
-        </p>
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <Link to="/dashboard" className="hover:text-indigo-600 transition-colors cursor-pointer">
+            Personal workspace
+          </Link>
+          <span className="text-slate-300">/</span>
+          <Link to="/help" className="font-semibold text-slate-700 hover:text-indigo-600 transition-colors cursor-pointer">
+            Help & Support
+          </Link>
+        </div>
 
         {/* Page heading */}
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">

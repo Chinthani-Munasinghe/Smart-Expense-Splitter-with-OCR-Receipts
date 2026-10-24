@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import {
   Bell,
   Check,
@@ -174,8 +174,14 @@ export default function NotificationsPage() {
         {/* Page heading */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-1 text-xs text-slate-500">
-              Personal workspace / Notifications
+            <div className="mb-1 flex items-center gap-1.5 text-xs text-slate-500">
+              <Link to="/dashboard" className="hover:text-indigo-600 transition-colors cursor-pointer">
+                Personal workspace
+              </Link>
+              <span className="text-slate-300">/</span>
+              <Link to="/notifications" className="font-semibold text-slate-700 hover:text-indigo-600 transition-colors cursor-pointer">
+                Notifications
+              </Link>
             </div>
 
             <div className="flex items-center gap-2.5">

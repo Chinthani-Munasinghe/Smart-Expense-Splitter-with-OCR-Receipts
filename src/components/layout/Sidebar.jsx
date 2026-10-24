@@ -100,19 +100,23 @@ export default function Sidebar() {
       </div>
 
       {/* User Profile Card at bottom */}
-      <div className="pt-2.5 border-t border-slate-100 flex items-center gap-2.5 px-2">
-        <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
-          C
+      <Link
+        to="/settings"
+        title="Settings & Workspace profile"
+        className="pt-2.5 border-t border-slate-100 flex items-center gap-2.5 px-2 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer group"
+      >
+        <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0 group-hover:ring-2 group-hover:ring-indigo-300 transition-all">
+          {user?.shortName?.charAt(0) || user?.name?.charAt(0) || 'C'}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-bold text-slate-900 truncate">
+          <div className="text-xs font-bold text-slate-900 truncate group-hover:text-indigo-600 transition-colors">
             {user?.shortName || 'Chinthani'}
           </div>
           <div className="text-[10px] text-slate-400 truncate">
             Personal workspace
           </div>
         </div>
-      </div>
+      </Link>
     </aside>
   );
 }

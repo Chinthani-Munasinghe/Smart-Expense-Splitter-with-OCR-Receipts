@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Settings,
   UserRound,
@@ -155,12 +156,25 @@ export default function SettingsPage() {
 
         {/* Breadcrumb */}
         <div className="flex items-center justify-between gap-3">
-          <p className={`text-xs sm:text-sm ${darkMode ? 'text-slate-300' : 'text-slate-500'}`}>
-            Personal workspace <span className="mx-1.5">/</span>
-            <span className={`font-semibold ${darkMode ? 'text-white' : 'text-slate-800'}`}>
+          <div className={`flex items-center gap-1.5 text-xs sm:text-sm ${darkMode ? 'text-slate-300' : 'text-slate-500'}`}>
+            <Link
+              to="/dashboard"
+              className={`hover:text-indigo-500 transition-colors cursor-pointer ${
+                darkMode ? 'hover:text-indigo-400' : ''
+              }`}
+            >
+              Personal workspace
+            </Link>
+            <span className="text-slate-300">/</span>
+            <Link
+              to="/settings"
+              className={`font-semibold hover:text-indigo-500 transition-colors cursor-pointer ${
+                darkMode ? 'text-white hover:text-indigo-400' : 'text-slate-800'
+              }`}
+            >
               Settings
-            </span>
-          </p>
+            </Link>
+          </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 font-bold text-xs text-violet-700">
             {profile.name.charAt(0).toUpperCase() || 'U'}
           </div>
