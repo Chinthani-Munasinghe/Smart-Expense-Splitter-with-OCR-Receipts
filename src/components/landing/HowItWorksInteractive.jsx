@@ -187,19 +187,19 @@ export default function HowItWorksInteractive() {
                 scanStep >= 1 ? 'opacity-100 translate-x-0' : 'opacity-30 -translate-x-1'
               }`}>
                 <span className="text-slate-600 font-medium">Wood-fired Pizza</span>
-                <span className="font-bold text-slate-900">Rs. 1,800</span>
+                <span className="font-bold text-slate-900">LKR 1,800</span>
               </div>
               <div className={`flex justify-between items-center transition-all duration-300 ${
                 scanStep >= 2 ? 'opacity-100 translate-x-0' : 'opacity-30 -translate-x-1'
               }`}>
                 <span className="text-slate-600 font-medium">Lion Beer & Softs</span>
-                <span className="font-bold text-slate-900">Rs. 1,200</span>
+                <span className="font-bold text-slate-900">LKR 1,200</span>
               </div>
               <div className={`flex justify-between items-center transition-all duration-300 ${
                 scanStep >= 3 ? 'opacity-100 translate-x-0' : 'opacity-30 -translate-x-1'
               }`}>
                 <span className="text-slate-600 font-medium">Pasta Carbonara</span>
-                <span className="font-bold text-slate-900">Rs. 2,600</span>
+                <span className="font-bold text-slate-900">LKR 2,600</span>
               </div>
             </div>
 
@@ -260,7 +260,7 @@ export default function HowItWorksInteractive() {
             {/* Dish Info Header */}
             <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-200/60">
               <span className="font-bold text-slate-800 text-[11px]">Wood-fired Pizza</span>
-              <span className="font-extrabold text-slate-900">Rs. {pizzaPrice.toLocaleString()}</span>
+              <span className="font-extrabold text-slate-900">LKR {pizzaPrice.toLocaleString()}</span>
             </div>
 
             {/* Clickable Avatars Row */}
@@ -313,7 +313,7 @@ export default function HowItWorksInteractive() {
                 </button>
 
                 <span className="text-[11px] font-medium text-slate-500 ml-auto">
-                  Rs. {perPersonPizza.toLocaleString()} <span className="text-[10px] text-slate-400">/ea</span>
+                  LKR {perPersonPizza.toLocaleString()} <span className="text-[10px] text-slate-400">/ea</span>
                 </span>
               </div>
             </div>
@@ -402,7 +402,7 @@ export default function HowItWorksInteractive() {
                     <span className="text-slate-400">→</span>
                     <span className="font-semibold text-[11px]">Chinthani</span>
                   </div>
-                  <span className="font-extrabold text-indigo-700 text-xs">Rs. 4,200</span>
+                  <span className="font-extrabold text-indigo-700 text-xs">LKR 4,200</span>
                 </div>
                 <div className="flex justify-between items-center text-xs p-1.5 rounded-lg bg-white border border-slate-200/70 shadow-2xs">
                   <div className="flex items-center gap-1.5 text-slate-700">
@@ -410,7 +410,7 @@ export default function HowItWorksInteractive() {
                     <span className="text-slate-400">→</span>
                     <span className="font-semibold text-[11px]">Chinthani</span>
                   </div>
-                  <span className="font-extrabold text-indigo-700 text-xs">Rs. 2,500</span>
+                  <span className="font-extrabold text-indigo-700 text-xs">LKR 2,500</span>
                 </div>
               </div>
             ) : (

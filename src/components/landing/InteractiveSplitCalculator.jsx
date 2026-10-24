@@ -34,10 +34,10 @@ export default function InteractiveSplitCalculator() {
 
   const handleCopySummary = () => {
     const text = `🎉 SmartSplit Settlement Summary:
-Total Bill: Rs. ${totalBill.toLocaleString()}
-Service & Tax (${serviceChargeRate}%): Rs. ${serviceChargeAmount.toLocaleString()}
-Grand Total: Rs. ${finalTotal.toLocaleString()}
-Members (${peopleCount}): Rs. ${perPersonShare.toLocaleString()} each.
+Total Bill: LKR ${totalBill.toLocaleString()}
+Service & Tax (${serviceChargeRate}%): LKR ${serviceChargeAmount.toLocaleString()}
+Grand Total: LKR ${finalTotal.toLocaleString()}
+Members (${peopleCount}): LKR ${perPersonShare.toLocaleString()} each.
 Splitting made simple with SmartSplit!`;
 
     navigator.clipboard?.writeText(text);
@@ -76,7 +76,7 @@ Splitting made simple with SmartSplit!`;
                   Total Bill Amount
                 </label>
                 <div className="text-xl sm:text-2xl font-black text-indigo-700">
-                  Rs. {totalBill.toLocaleString()}
+                  LKR {totalBill.toLocaleString()}
                 </div>
               </div>
 
@@ -105,7 +105,7 @@ Splitting made simple with SmartSplit!`;
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                     }`}
                   >
-                    {preset.label} (Rs. {preset.amount.toLocaleString()})
+                    {preset.label} (LKR {preset.amount.toLocaleString()})
                   </button>
                 ))}
               </div>
@@ -141,7 +141,7 @@ Splitting made simple with SmartSplit!`;
                   Service Charge & VAT
                 </label>
                 <span className="text-xs font-bold text-slate-600">
-                  +Rs. {serviceChargeAmount.toLocaleString()}
+                  +LKR {serviceChargeAmount.toLocaleString()}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -179,7 +179,7 @@ Splitting made simple with SmartSplit!`;
               {/* Big Per-person Number */}
               <div className="space-y-1">
                 <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                  Rs. {perPersonShare.toLocaleString()}
+                  LKR {perPersonShare.toLocaleString()}
                 </div>
                 <span className="text-xs text-slate-400 block">
                   per person · split among {peopleCount} friends
@@ -190,15 +190,15 @@ Splitting made simple with SmartSplit!`;
               <div className="space-y-2 pt-3 border-t border-slate-800 text-xs">
                 <div className="flex justify-between text-slate-400">
                   <span>Base Bill</span>
-                  <span className="font-semibold text-slate-200">Rs. {totalBill.toLocaleString()}</span>
+                  <span className="font-semibold text-slate-200">LKR {totalBill.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-slate-400">
                   <span>Service ({serviceChargeRate}%)</span>
-                  <span className="font-semibold text-slate-200">+Rs. {serviceChargeAmount.toLocaleString()}</span>
+                  <span className="font-semibold text-slate-200">+LKR {serviceChargeAmount.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-slate-200 font-bold pt-1 border-t border-slate-800">
                   <span>Grand Total</span>
-                  <span className="text-emerald-400 font-extrabold">Rs. {finalTotal.toLocaleString()}</span>
+                  <span className="text-emerald-400 font-extrabold">LKR {finalTotal.toLocaleString()}</span>
                 </div>
               </div>
 
@@ -214,7 +214,7 @@ Splitting made simple with SmartSplit!`;
                       className="p-1.5 rounded-lg bg-slate-800/90 text-[11px] flex items-center justify-between"
                     >
                       <span className="text-slate-300 truncate">{NAMES[idx % NAMES.length]}</span>
-                      <span className="font-bold text-white">Rs. {perPersonShare.toLocaleString()}</span>
+                      <span className="font-bold text-white">LKR {perPersonShare.toLocaleString()}</span>
                     </div>
                   ))}
                 </div>

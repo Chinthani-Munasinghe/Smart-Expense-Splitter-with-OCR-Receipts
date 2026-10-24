@@ -21,29 +21,29 @@ const SCENARIOS = {
     id: 'ella',
     name: 'Weekend in Ella',
     membersCount: 4,
-    totalSpent: 'Rs. 42,500',
-    owed: '+Rs. 7,500',
+    totalSpent: 'LKR 42,500',
+    owed: '+LKR 7,500',
     owedSubtitle: '2 friends owe you',
-    owe: '-Rs. 2,850',
+    owe: '-LKR 2,850',
     oweSubtitle: '1 payment pending',
     members: [
-      { name: 'Chinthani', amount: 'Rs. 4,050', isUser: true },
-      { name: 'Kayoothini', amount: 'Rs. 3,750', isUser: false },
-      { name: 'Ashan', amount: 'Rs. 4,200', isUser: false },
+      { name: 'Chinthani', amount: 'LKR 4,050', isUser: true },
+      { name: 'Kayoothini', amount: 'LKR 3,750', isUser: false },
+      { name: 'Ashan', amount: 'LKR 4,200', isUser: false },
     ],
     compressedDebts: [
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 4,200' },
-      { from: 'Kayoothini', to: 'Chinthani', amount: 'Rs. 2,500' },
-      { from: 'Chinthani', to: 'Daham', amount: 'Rs. 800' }
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 4,200' },
+      { from: 'Kayoothini', to: 'Chinthani', amount: 'LKR 2,500' },
+      { from: 'Chinthani', to: 'Daham', amount: 'LKR 800' }
     ],
     uncompressedDebts: [
-      { from: 'Ashan', to: 'Kayoothini', amount: 'Rs. 1,450' },
-      { from: 'Kayoothini', to: 'Ashan', amount: 'Rs. 600' },
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 2,750' },
-      { from: 'Chinthani', to: 'Ashan', amount: 'Rs. 1,200' },
-      { from: 'Kayoothini', to: 'Chinthani', amount: 'Rs. 3,100' },
-      { from: 'Daham', to: 'Kayoothini', amount: 'Rs. 950' },
-      { from: 'Chinthani', to: 'Daham', amount: 'Rs. 1,750' }
+      { from: 'Ashan', to: 'Kayoothini', amount: 'LKR 1,450' },
+      { from: 'Kayoothini', to: 'Ashan', amount: 'LKR 600' },
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 2,750' },
+      { from: 'Chinthani', to: 'Ashan', amount: 'LKR 1,200' },
+      { from: 'Kayoothini', to: 'Chinthani', amount: 'LKR 3,100' },
+      { from: 'Daham', to: 'Kayoothini', amount: 'LKR 950' },
+      { from: 'Chinthani', to: 'Daham', amount: 'LKR 1,750' }
     ],
     summaryBadge: '7 debts compressed to 3 payments'
   },
@@ -51,30 +51,30 @@ const SCENARIOS = {
     id: 'mirissa',
     name: 'Mirissa Beach & Seafood',
     membersCount: 5,
-    totalSpent: 'Rs. 31,800',
-    owed: '+Rs. 11,200',
+    totalSpent: 'LKR 31,800',
+    owed: '+LKR 11,200',
     owedSubtitle: '3 friends owe you',
-    owe: '-Rs. 1,400',
+    owe: '-LKR 1,400',
     oweSubtitle: 'To Kayoothini for cab',
     members: [
-      { name: 'Chinthani', amount: 'Rs. 6,200', isUser: true },
-      { name: 'Kayoothini', amount: 'Rs. 5,800', isUser: false },
-      { name: 'Ashan', amount: 'Rs. 7,400', isUser: false },
+      { name: 'Chinthani', amount: 'LKR 6,200', isUser: true },
+      { name: 'Kayoothini', amount: 'LKR 5,800', isUser: false },
+      { name: 'Ashan', amount: 'LKR 7,400', isUser: false },
     ],
     compressedDebts: [
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 6,800' },
-      { from: 'Naveen', to: 'Chinthani', amount: 'Rs. 4,400' },
-      { from: 'Chinthani', to: 'Kayoothini', amount: 'Rs. 1,400' }
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 6,800' },
+      { from: 'Naveen', to: 'Chinthani', amount: 'LKR 4,400' },
+      { from: 'Chinthani', to: 'Kayoothini', amount: 'LKR 1,400' }
     ],
     uncompressedDebts: [
-      { from: 'Ashan', to: 'Naveen', amount: 'Rs. 2,100' },
-      { from: 'Naveen', to: 'Ashan', amount: 'Rs. 950' },
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 4,700' },
-      { from: 'Kayoothini', to: 'Naveen', amount: 'Rs. 1,600' },
-      { from: 'Naveen', to: 'Chinthani', amount: 'Rs. 3,450' },
-      { from: 'Sanduni', to: 'Kayoothini', amount: 'Rs. 2,800' },
-      { from: 'Chinthani', to: 'Kayoothini', amount: 'Rs. 1,400' },
-      { from: 'Sanduni', to: 'Chinthani', amount: 'Rs. 1,650' }
+      { from: 'Ashan', to: 'Naveen', amount: 'LKR 2,100' },
+      { from: 'Naveen', to: 'Ashan', amount: 'LKR 950' },
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 4,700' },
+      { from: 'Kayoothini', to: 'Naveen', amount: 'LKR 1,600' },
+      { from: 'Naveen', to: 'Chinthani', amount: 'LKR 3,450' },
+      { from: 'Sanduni', to: 'Kayoothini', amount: 'LKR 2,800' },
+      { from: 'Chinthani', to: 'Kayoothini', amount: 'LKR 1,400' },
+      { from: 'Sanduni', to: 'Chinthani', amount: 'LKR 1,650' }
     ],
     summaryBadge: '8 debts compressed to 3 payments'
   },
@@ -82,26 +82,26 @@ const SCENARIOS = {
     id: 'flat',
     name: 'Colombo Apartment 4B',
     membersCount: 3,
-    totalSpent: 'Rs. 115,000',
-    owed: '+Rs. 38,330',
+    totalSpent: 'LKR 115,000',
+    owed: '+LKR 38,330',
     owedSubtitle: 'From 2 roommates',
-    owe: 'Rs. 0',
+    owe: 'LKR 0',
     oweSubtitle: 'All rent cleared',
     members: [
-      { name: 'Chinthani', amount: 'Rs. 38,330', isUser: true },
-      { name: 'Kayoothini', amount: 'Rs. 38,330', isUser: false },
-      { name: 'Ashan', amount: 'Rs. 38,340', isUser: false },
+      { name: 'Chinthani', amount: 'LKR 38,330', isUser: true },
+      { name: 'Kayoothini', amount: 'LKR 38,330', isUser: false },
+      { name: 'Ashan', amount: 'LKR 38,340', isUser: false },
     ],
     compressedDebts: [
-      { from: 'Kayoothini', to: 'Chinthani', amount: 'Rs. 19,165' },
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 19,165' }
+      { from: 'Kayoothini', to: 'Chinthani', amount: 'LKR 19,165' },
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 19,165' }
     ],
     uncompressedDebts: [
-      { from: 'Kayoothini', to: 'Chinthani', amount: 'Rs. 25,000' },
-      { from: 'Chinthani', to: 'Kayoothini', amount: 'Rs. 5,835' },
-      { from: 'Ashan', to: 'Chinthani', amount: 'Rs. 22,000' },
-      { from: 'Chinthani', to: 'Ashan', amount: 'Rs. 2,835' },
-      { from: 'Ashan', to: 'Kayoothini', amount: 'Rs. 1,500' }
+      { from: 'Kayoothini', to: 'Chinthani', amount: 'LKR 25,000' },
+      { from: 'Chinthani', to: 'Kayoothini', amount: 'LKR 5,835' },
+      { from: 'Ashan', to: 'Chinthani', amount: 'LKR 22,000' },
+      { from: 'Chinthani', to: 'Ashan', amount: 'LKR 2,835' },
+      { from: 'Ashan', to: 'Kayoothini', amount: 'LKR 1,500' }
     ],
     summaryBadge: '5 circular bills compressed to 2 direct'
   }
@@ -122,7 +122,7 @@ export default function HeroInteractiveWidget() {
     setTimeout(() => {
       setSettledSuccess(false);
       setSettleModalOpen(false);
-      showToast('✓ Rs. 2,850 settled via ' + selectedPaymentMethod + '! Group balance updated.');
+      showToast('✓ LKR 2,850 settled via ' + selectedPaymentMethod + '! Group balance updated.');
     }, 1200);
   };
 
@@ -390,7 +390,7 @@ export default function HeroInteractiveWidget() {
               <span className="text-[11px] text-slate-500 font-medium">Paying to:</span>
               <div className="flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-900">Ashan (Weekend in Ella)</span>
-                <span className="text-base font-black text-rose-600">Rs. 2,850</span>
+                <span className="text-base font-black text-rose-600">LKR 2,850</span>
               </div>
             </div>
 
@@ -430,7 +430,7 @@ export default function HeroInteractiveWidget() {
               ) : (
                 <>
                   <Send className="w-3.5 h-3.5" />
-                  <span>Confirm Rs. 2,850 via {selectedPaymentMethod}</span>
+                  <span>Confirm LKR 2,850 via {selectedPaymentMethod}</span>
                 </>
               )}
             </button>

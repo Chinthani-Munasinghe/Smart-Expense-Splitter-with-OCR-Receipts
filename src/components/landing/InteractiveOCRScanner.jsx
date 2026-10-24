@@ -166,10 +166,10 @@ export default function InteractiveOCRScanner() {
 
                 <div className="text-right shrink-0">
                   <span className="text-xs font-black text-slate-900 block">
-                    Rs. {item.price.toLocaleString()}
+                    LKR {item.price.toLocaleString()}
                   </span>
                   <span className="text-[10px] text-slate-400 font-semibold block">
-                    Rs. {Math.round(item.price / assigned.length).toLocaleString()}/ea
+                    LKR {Math.round(item.price / assigned.length).toLocaleString()}/ea
                   </span>
                 </div>
               </div>
@@ -190,12 +190,12 @@ export default function InteractiveOCRScanner() {
             />
             <span>Include 10% Service Charge & VAT</span>
           </label>
-          <span className="font-bold text-slate-800">Rs. {serviceCharge.toLocaleString()}</span>
+          <span className="font-bold text-slate-800">LKR {serviceCharge.toLocaleString()}</span>
         </div>
 
         <div className="flex items-center justify-between pt-1">
           <span className="text-xs font-black text-slate-900">Total Scanned Bill</span>
-          <span className="text-base font-black text-indigo-700">Rs. {grandTotal.toLocaleString()}</span>
+          <span className="text-base font-black text-indigo-700">LKR {grandTotal.toLocaleString()}</span>
         </div>
       </div>
 
@@ -210,19 +210,19 @@ export default function InteractiveOCRScanner() {
           <div className="p-1.5 rounded-lg bg-slate-800/80">
             <span className="text-[10px] text-slate-400 block font-semibold">Chinthani</span>
             <span className="font-extrabold text-white block mt-0.5">
-              Rs. {Math.round(memberShares.C).toLocaleString()}
+              LKR {Math.round(memberShares.C).toLocaleString()}
             </span>
           </div>
           <div className="p-1.5 rounded-lg bg-slate-800/80">
             <span className="text-[10px] text-slate-400 block font-semibold">Kayoothini</span>
             <span className="font-extrabold text-white block mt-0.5">
-              Rs. {Math.round(memberShares.K).toLocaleString()}
+              LKR {Math.round(memberShares.K).toLocaleString()}
             </span>
           </div>
           <div className="p-1.5 rounded-lg bg-slate-800/80">
             <span className="text-[10px] text-slate-400 block font-semibold">Ashan</span>
             <span className="font-extrabold text-white block mt-0.5">
-              Rs. {Math.round(memberShares.A).toLocaleString()}
+              LKR {Math.round(memberShares.A).toLocaleString()}
             </span>
           </div>
         </div>
