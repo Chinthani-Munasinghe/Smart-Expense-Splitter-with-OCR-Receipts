@@ -10,7 +10,7 @@ export default function AppLayout({ children, title, subtitle, showActions = tru
       <Sidebar />
       <div className="app-main">
         <Topbar title={title} subtitle={subtitle} showActions={showActions} />
-        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in pb-24 lg:pb-8">
+        <main className="p-3.5 sm:p-5 md:p-6 max-w-7xl w-full mx-auto animate-fade-in pb-20 lg:pb-6">
           {children || <Outlet />}
         </main>
         <MobileNav />

@@ -17,7 +17,7 @@ export default function Topbar() {
   };
 
   return (
-    <header className="bg-white border-b border-slate-100 px-6 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 select-none">
+    <header className="bg-white border-b border-slate-100 px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between sticky top-0 z-30 select-none">
       {/* Left Breadcrumb Context from Figma */}
       <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
         <span>Personal workspace</span>

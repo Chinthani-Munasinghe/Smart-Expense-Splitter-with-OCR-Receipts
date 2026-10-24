@@ -5,19 +5,19 @@ import { dashboardRecentActivity } from '../../data/mockData';
 
 export default function RecentActivity() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-      <span className="text-sm font-bold text-slate-900 block">
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+      <span className="text-xs sm:text-sm font-bold text-slate-900 block">
         Recent Activity
       </span>
 
-      <div className="space-y-3.5">
+      <div className="space-y-2.5">
         {dashboardRecentActivity.map((activity, index) => {
           const isLast = index === dashboardRecentActivity.length - 1;
           return (
             <div
               key={activity.id}
-              className={`flex items-start justify-between gap-3 ${
-                !isLast ? 'pb-3 border-b border-slate-100' : ''
+              className={`flex items-start justify-between gap-2.5 ${
+                !isLast ? 'pb-2.5 border-b border-slate-100' : ''
               }`}
             >
               <div className="flex items-start gap-2.5">

@@ -5,19 +5,19 @@ import { dashboardGroups } from '../../data/mockData';
 
 export default function GroupsSection() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4">
-      <span className="text-sm font-bold text-slate-900 block">
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+      <span className="text-xs sm:text-sm font-bold text-slate-900 block">
         Your Groups
       </span>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {dashboardGroups.map((group) => (
           <Link
             key={group.id}
             to={group.link}
-            className="group p-3 rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-2xs transition-all block cursor-pointer"
+            className="group p-2.5 rounded-xl border border-slate-200/80 hover:border-slate-300 hover:shadow-2xs transition-all block cursor-pointer"
           >
-            <div className="h-24 w-full rounded-lg overflow-hidden bg-slate-100">
+            <div className="h-20 sm:h-22 w-full rounded-lg overflow-hidden bg-slate-100">
               <img
                 src={group.image}
                 alt={group.alt}

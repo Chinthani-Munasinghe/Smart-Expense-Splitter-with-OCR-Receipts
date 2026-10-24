@@ -10,7 +10,7 @@ import RecentExpenses from '../../components/dashboard/RecentExpenses';
 
 export default function DashboardPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       {/* 1. Page Header with Greeting & Primary Add Expense CTA */}
       <DashboardHeader />
 
@@ -21,15 +21,15 @@ export default function DashboardPage() {
       <QuickActions />
 
       {/* 4. Middle Two-Column Grid: Left (7 cols) & Right (5 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
         {/* Left Column (Spending Overview + Your Groups) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-5">
           <SpendingOverview />
           <GroupsSection />
         </div>
 
         {/* Right Column (Recent Activity + Outstanding Balances) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-4 sm:space-y-5">
           <RecentActivity />
           <OutstandingBalances />
         </div>

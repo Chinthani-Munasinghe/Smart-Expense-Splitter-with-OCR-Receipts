@@ -33,10 +33,10 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="hidden lg:flex w-60 shrink-0 bg-white border-r border-slate-200/80 min-h-screen sticky top-0 h-screen flex-col justify-between p-4 select-none">
+    <aside className="hidden lg:flex w-60 shrink-0 bg-white border-r border-slate-200/80 min-h-screen sticky top-0 h-screen flex-col justify-between p-3.5 select-none">
       <div>
         {/* Brand Header */}
-        <div className="flex items-center gap-2.5 px-3 py-2.5 mb-6">
+        <div className="flex items-center gap-2.5 px-2.5 py-2 mb-4">
           <div className="w-8 h-8 rounded-lg bg-[#4338CA] flex items-center justify-center text-white shadow-2xs">
             <svg
               className="w-4 h-4 text-white"
@@ -55,7 +55,7 @@ export default function Sidebar() {
         </div>
 
         {/* Main Navigation Links */}
-        <nav className="space-y-1">
+        <nav className="space-y-0.5">
           {mainNav.map((item) => {
             const Icon = item.icon;
             const isItemActive =
@@ -65,7 +65,7 @@ export default function Sidebar() {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   isItemActive
                     ? 'bg-[#EDE9FE] text-[#4338CA] font-bold shadow-2xs'
                     : 'text-slate-600 hover:bg-slate-100/70 hover:text-slate-900'
@@ -79,17 +79,17 @@ export default function Sidebar() {
         </nav>
 
         {/* Divider line */}
-        <div className="my-4 border-t border-slate-100"></div>
+        <div className="my-3 border-t border-slate-100"></div>
 
         {/* Secondary Navigation Links */}
-        <nav className="space-y-1">
+        <nav className="space-y-0.5">
           {secondaryNav.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
                 key={item.label}
                 to={item.to}
-                className="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100/70 hover:text-slate-900 transition-all"
+                className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100/70 hover:text-slate-900 transition-all"
               >
                 <Icon className="w-4 h-4 shrink-0" />
                 <span>{item.label}</span>
@@ -100,7 +100,7 @@ export default function Sidebar() {
       </div>
 
       {/* User Profile Card at bottom */}
-      <div className="pt-3 border-t border-slate-100 flex items-center gap-2.5 px-2">
+      <div className="pt-2.5 border-t border-slate-100 flex items-center gap-2.5 px-2">
         <div className="w-7 h-7 rounded-full bg-[#EDE9FE] text-[#4338CA] font-bold text-xs flex items-center justify-center shrink-0">
           C
         </div>
