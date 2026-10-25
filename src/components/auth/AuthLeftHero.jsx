@@ -61,7 +61,7 @@ export default function AuthLeftHero() {
               </div>
             </div>
             <div className="text-xs sm:text-sm font-extrabold text-slate-900 whitespace-nowrap">
-              Rs. 12,000
+              LKR 12,000
             </div>
           </div>
 
@@ -102,7 +102,7 @@ export default function AuthLeftHero() {
               </div>
             </div>
             <div className="text-xs sm:text-sm font-extrabold text-slate-900 whitespace-nowrap">
-              Rs. 2,500
+              LKR 2,500
             </div>
           </div>
         </div>
