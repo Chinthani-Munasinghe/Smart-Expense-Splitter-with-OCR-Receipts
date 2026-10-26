@@ -6,13 +6,16 @@
 
 import path from 'path';
 import { fileURLToPath } from 'url';
-import pg from 'pg';
-import dotenv from 'dotenv';
+import { createRequire } from 'module';
 import { runMigrations } from './migrate.js';
 import { runSeeds } from './seed.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const backendRequire = createRequire(path.resolve(__dirname, '../../backend/package.json'));
+
+const pg = backendRequire('pg');
+const dotenv = backendRequire('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../backend/.env') });
 
