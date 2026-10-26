@@ -425,12 +425,56 @@ export default function SettingsPage() {
                 checked={notifications.expense}
                 onChange={(value) => setNotifications((n) => ({ ...n, expense: value }))}
               />
-              <Toggle
-                label="Settlement reminders"
-                description="When a payment is recorded or pending"
-                icon={Users}
-                checked={notifications.settlement}
-                onChange={(value) => setNotifications((n) => ({ ...n, settlement: value }))}
+
+              <div className="space-y-4">
+                {notificationItems.map((item) => (
+                  <div key={item.key}
+                    className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] font-bold text-slate-800">
+                        {item.title}
+                      </p>
+                      <p className="text-[10px] text-slate-500 mt-1">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Toggle
+                        label={item.title}
+                        checked={notifications[item.key]}
+                        onChange={(value) =>
+                          toggleNotification(item.key, value)
+                        }
+                      />
+                      <span className="text-[9px] text-slate-400 w-4">
+                        {notifications[item.key] ? "On" : "Off"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMessage("Notification choices updated locally.")}
+                className="mt-5 px-4 py-2 rounded-lg
+                  border border-slate-200 text-[11px]
+                  font-bold text-slate-700 hover:bg-slate-50"
+              >
+                Save Notifications
+              </button>
+            </section>
+          )}
+
+          {/* PRIVACY tab */}
+          {activeTab === "Privacy" && (
+            <section className="bg-white border border-slate-200
+              rounded-2xl p-5 shadow-sm">
+              <SectionTitle
+                icon={ShieldCheck}
+                title="Privacy"
+                subtitle="Control your profile visibility."
               />
               <Toggle
                 label="Receipt updates"
